@@ -1,4 +1,4 @@
-{ ... }:
+{ secrets, ... }:
 
 let
   personal = {
@@ -20,6 +20,11 @@ in
         lenny = personal // { };
         nona = personal // { };
         truenas = personal // { };
+
+        vps = personal // {
+          HostName = secrets.vpsIp;
+          User = "ubuntu";
+        };
 
         # Git
 

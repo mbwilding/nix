@@ -69,6 +69,7 @@ in
   wireguardPrivateKey = read "home-wireguard-private-key";
   wireguardPublicKey = read "home-wireguard-public-key";
   wireguardEndpoint = read "home-wireguard-endpoint";
+  vpsIp = read "vps-ip";
 
   # AWS
   aws = readJSON "aws.json";

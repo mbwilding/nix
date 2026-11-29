@@ -51,6 +51,7 @@ secrets=(
   "Reaper|reaper-reginfo2.ini|$HOME/.config/REAPER/reaper-reginfo2.ini"
   "Steam|credential|$HOME/.secrets/steam"
   "Unifi|credential|$HOME/.secrets/unifi"
+  "VPS|ip|$HOME/.secrets/vps-ip"
   "Voip|password|$HOME/.secrets/voip-password"
   "Voip|username|$HOME/.secrets/voip-username"
   "Weather|credential|$HOME/.secrets/weather"
