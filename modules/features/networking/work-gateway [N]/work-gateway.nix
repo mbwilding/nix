@@ -7,6 +7,8 @@
       interface = "wg-work";
       port = 51820;
       subnet = "10.99.0";
+      # NOTE: WSL's NAT blocks inbound UDP, so this side dials the UDM
+      udmEndpoint = "192.168.11.1:${toString port}";
       # NOTE: WSL's DNS tunnel, which resolves through the Windows work VPN
       upstreamDns = "10.255.255.254";
     in
@@ -23,6 +25,8 @@
             # UDM
             publicKey = secrets.wireguardServerPeerPublicKey;
             allowedIPs = [ "${subnet}.2/32" ];
+            endpoint = udmEndpoint;
+            persistentKeepalive = 25;
           }
         ];
       };
@@ -30,7 +34,6 @@
       networking.firewall = {
         # NOTE: WSL kernel lacks nft fib, which rpfilter needs
         checkReversePath = false;
-        allowedUDPPorts = [ port ];
         interfaces.${interface} = {
           allowedUDPPorts = [ 53 ];
           allowedTCPPorts = [ 53 ];
