@@ -41,6 +41,7 @@ secrets=(
   "Home|wireguardEndpoint|$HOME/.secrets/home-wireguard-endpoint"
   "Home|wireguardPrivateKey|$HOME/.secrets/home-wireguard-private-key"
   "Home|wireguardPublicKey|$HOME/.secrets/home-wireguard-public-key"
+  "Home|surfaceWireguardPeerPublicKey|$HOME/.secrets/surface-wireguard-peer-public-key"
   "Kubectl|file|$HOME/.kube/config"
   "Lucid|credential|$HOME/.secrets/lucid"
   "OpenAI|credential|$HOME/.secrets/openai"

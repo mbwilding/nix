@@ -7,6 +7,7 @@ let
     "wsl-surface"
   ];
   noProxyHosts = [ "wsl-surface" ];
+  gatewayHosts = [ "wsl-surface" ];
   stateVersion = "26.05";
 
   features = [
@@ -24,7 +25,10 @@ let
 in
 {
   hosts = lib.genAttrs hostNames (hostName: {
-    features = features ++ lib.optional (!(builtins.elem hostName noProxyHosts)) "proxy";
+    features =
+      features
+      ++ lib.optional (!(builtins.elem hostName noProxyHosts)) "proxy"
+      ++ lib.optional (builtins.elem hostName gatewayHosts) "work-gateway";
     home.imports = [ ./_shells.nix ];
 
     nixos =
