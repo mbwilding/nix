@@ -40,7 +40,7 @@
           let
             system = pkgs.stdenv.hostPlatform.system;
             dtctl = inputs.dtctl.packages.${system}.default.overrideAttrs (_: {
-              vendorHash = "sha256-DnWpjknMEVFG96n0AjrFYegJgWWYrGeXW11F5FI8sBc=";
+              vendorHash = "sha256-C59SaI/+TYcy6dh6XeTL2rLLI6PN23mS3MXuuoov1VA=";
             });
             open-ecc = inputs.open-ecc.packages.${system}.default;
           in
