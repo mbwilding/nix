@@ -17,7 +17,6 @@ in
         # Devices
 
         anon = personal // { };
-        lenny = personal // { };
         nona = personal // { };
         truenas = personal // { };
 
