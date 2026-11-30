@@ -4,7 +4,6 @@
   flake.modules.homeManager.opencode =
     {
       secrets,
-      work ? false,
       ...
     }:
     {
@@ -49,12 +48,20 @@
                 type = "remote";
                 url = "https://mcp.atlassian.com/v1/mcp";
               };
-              github = {
+              github-personal = {
                 enabled = true;
                 type = "remote";
                 url = "https://api.githubcopilot.com/mcp";
                 headers = {
-                  Authorization = "Bearer ${if work then secrets.githubWorkToken else secrets.githubPersonalToken}";
+                  Authorization = "Bearer ${secrets.githubPersonalToken}";
+                };
+              };
+              github-work = {
+                enabled = true;
+                type = "remote";
+                url = "https://api.githubcopilot.com/mcp";
+                headers = {
+                  Authorization = "Bearer ${secrets.githubWorkToken}";
                 };
               };
               lucid = {

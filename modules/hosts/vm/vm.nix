@@ -1,36 +1,19 @@
-{ inputs, ... }:
-
-let
-  arch = "x86_64-linux";
-  hostName = "vm";
-  stateVersion = "26.05";
-
-  features = [
-    "appimage"
-    "claude-code"
-    "development"
-    "podman"
-    "proxy"
-    "system-default"
-    "ucodenix"
-    "user-mbwilding"
-  ];
-
-  featureModules = inputs.self.lib.mkFeatures features;
-in
 {
-  flake.modules.nixos.${hostName} =
-    { ... }:
-    {
-      imports = featureModules.nixos ++ [ ./_hardware-configuration.nix ];
+  hosts.vm = {
+    features = [
+      "appimage"
+      "claude-code"
+      "development"
+      "podman"
+      "proxy"
+      "system-default"
+      "ucodenix"
+      "user-mbwilding"
+    ];
 
-      home-manager.sharedModules = featureModules.homeManager;
-
-      networking.hostName = hostName;
-      system.stateVersion = stateVersion;
+    nixos = {
+      imports = [ ./_hardware-configuration.nix ];
+      system.stateVersion = "26.05";
     };
-
-  flake.nixosConfigurations = inputs.self.lib.mkNixOS arch hostName;
-
-  flake.homeConfigurations = inputs.self.lib.mkHomeManager arch hostName featureModules.homeManager;
+  };
 }

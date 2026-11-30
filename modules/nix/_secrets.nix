@@ -63,7 +63,6 @@ in
   password = read "password";
 
   # Infrastructure
-  pulumiToken = read "pulumi";
   steamToken = read "steam";
   homeIp = read "home-ip";
   wireguardPrivateKey = read "home-wireguard-private-key";

@@ -1,8 +1,4 @@
-{ inputs, ... }:
-
 let
-  arch = "x86_64-linux";
-  hostName = "nona";
   primaryMonitor = "eDP-1";
 
   features = [
@@ -27,7 +23,6 @@ let
     "system-default"
     "ucodenix"
     "user-mbwilding"
-    "user-work"
     "vm-curator"
     "vscode"
     "waydroid"
@@ -41,9 +36,7 @@ let
     # "niri"
   ];
 
-  featureModules = inputs.self.lib.mkFeatures features;
-
-  homeManagerExtraModules = [
+  homeModules = [
     {
       _module.args.primaryMonitor = primaryMonitor;
     }
@@ -69,48 +62,44 @@ let
       }
     )
   ];
-
-  homeManagerModules = featureModules.homeManager ++ homeManagerExtraModules;
 in
 {
-  flake.modules.nixos.${hostName} =
-    { pkgs, ... }:
-    let
-      kernel = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
-      # kernel = pkgs.linuxPackages_latest;
-    in
-    {
-      imports = featureModules.nixos ++ [
-        ./_hardware-configuration.nix
-        ./_audio.nix
-      ];
+  hosts.nona = {
+    inherit features;
+    home.imports = homeModules;
 
-      home-manager.sharedModules = homeManagerModules;
+    nixos =
+      { pkgs, ... }:
+      let
+        kernel = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
+        # kernel = pkgs.linuxPackages_latest;
+      in
+      {
+        imports = [
+          ./_hardware-configuration.nix
+          ./_audio.nix
+        ];
 
-      boot.kernelPackages = kernel;
-      boot.extraModprobeConfig = ''
-        options rtw89_pci disable_aspm_l1=Y disable_aspm_l1ss=Y disable_clkreq=Y
-        options rtw89_core disable_ps_mode=Y
-      '';
-      host = {
-        keymap = "dvorak";
-        primaryMonitor = primaryMonitor;
+        boot.kernelPackages = kernel;
+        boot.extraModprobeConfig = ''
+          options rtw89_pci disable_aspm_l1=Y disable_aspm_l1ss=Y disable_clkreq=Y
+          options rtw89_core disable_ps_mode=Y
+        '';
+        host = {
+          keymap = "dvorak";
+          primaryMonitor = primaryMonitor;
+        };
+
+        hardware = {
+          xone.enable = true;
+          xpad-noone.enable = false;
+        };
+
+        services = {
+          upower.enable = true;
+        };
+
+        system.stateVersion = "25.11";
       };
-      networking.hostName = hostName;
-
-      hardware = {
-        xone.enable = true;
-        xpad-noone.enable = false;
-      };
-
-      services = {
-        upower.enable = true;
-      };
-
-      system.stateVersion = "25.11";
-    };
-
-  flake.nixosConfigurations = inputs.self.lib.mkNixOS arch hostName;
-
-  flake.homeConfigurations = inputs.self.lib.mkHomeManager arch hostName homeManagerModules;
+  };
 }

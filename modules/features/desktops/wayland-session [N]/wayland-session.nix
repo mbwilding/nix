@@ -34,11 +34,6 @@
           description = "Compositor packages whose share/wayland-sessions tuigreet will list.";
         };
 
-        waylandSession.secondTty.enable = lib.mkOption {
-          type = lib.types.bool;
-          default = false;
-          description = "Enable a second greetd session on tty2, so a session can be started there without ending the one on tty1.";
-        };
       };
 
       config = {
@@ -80,53 +75,6 @@
           TTYReset = true;
           TTYVHangup = true;
           TTYVTDisallocate = true;
-        };
-
-        # A second greeter on VT2, so a session can be started there without
-        # ending the one on VT1. Switch between them with Ctrl+Alt+F1/F2.
-        systemd.services."autovt@tty2".enable = lib.mkIf config.host.waylandSession.secondTty.enable false;
-
-        systemd.services.greetd-vt2 = lib.mkIf config.host.waylandSession.secondTty.enable {
-          description = "greetd on vt2 (secondary session, for switching users)";
-          unitConfig = {
-            Wants = [ "systemd-user-sessions.service" ];
-            After = [
-              "systemd-user-sessions.service"
-              "getty@tty2.service"
-              "plymouth-quit-wait.service"
-            ];
-            Conflicts = [ "getty@tty2.service" ];
-          };
-          serviceConfig = {
-            ExecStart =
-              let
-                settingsFormat = pkgs.formats.toml { };
-              in
-              "${pkgs.greetd}/bin/greetd --config ${
-                settingsFormat.generate "greetd-vt2.toml" {
-                  terminal.vt = 2;
-                  default_session = {
-                    command = greeterCommand;
-                    user = "greeter";
-                  };
-                }
-              }";
-            Restart = "on-success";
-            IgnoreSIGPIPE = false;
-            SendSIGHUP = true;
-            TimeoutStopSec = "30s";
-            KeyringMode = "shared";
-            Type = "idle";
-            StandardInput = "tty";
-            StandardOutput = "tty";
-            StandardError = "journal";
-            TTYPath = "/dev/tty2";
-            TTYReset = true;
-            TTYVHangup = true;
-            TTYVTDisallocate = true;
-          };
-          restartIfChanged = false;
-          wantedBy = [ "graphical.target" ];
         };
       };
     };

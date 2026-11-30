@@ -4,7 +4,6 @@
   flake.modules.homeManager.copilot-cli =
     {
       secrets,
-      work ? false,
       ...
     }:
     {
@@ -19,11 +18,18 @@
             mouse = true;
           };
           mcpServers = {
-            github = {
+            github-personal = {
               type = "http";
               url = "https://api.githubcopilot.com/mcp";
               headers = {
-                Authorization = "Bearer ${if work then secrets.githubWorkToken else secrets.githubPersonalToken}";
+                Authorization = "Bearer ${secrets.githubPersonalToken}";
+              };
+            };
+            github-work = {
+              type = "http";
+              url = "https://api.githubcopilot.com/mcp";
+              headers = {
+                Authorization = "Bearer ${secrets.githubWorkToken}";
               };
             };
           };

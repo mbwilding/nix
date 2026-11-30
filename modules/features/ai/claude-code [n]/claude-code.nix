@@ -5,7 +5,6 @@
     {
       secrets,
       pkgsMaster,
-      work ? false,
       ...
     }:
     {
@@ -67,37 +66,39 @@
             # };
           };
           mcpServers = {
-            github = {
+            github-personal = {
               type = "http";
               url = "https://api.githubcopilot.com/mcp";
               headers = {
-                Authorization = "Bearer ${if work then secrets.githubWorkToken else secrets.githubPersonalToken}";
+                Authorization = "Bearer ${secrets.githubPersonalToken}";
+              };
+            };
+            github-work = {
+              type = "http";
+              url = "https://api.githubcopilot.com/mcp";
+              headers = {
+                Authorization = "Bearer ${secrets.githubWorkToken}";
               };
             };
           }
-          // (
-            if work then
-              {
-                atlassian = {
-                  type = "http";
-                  url = "https://mcp.atlassian.com/v1/mcp";
-                };
-                figma = {
-                  type = "http";
-                  url = "https://mcp.figma.com/mcp";
-                };
-                factory = {
-                  type = "http";
-                  url = "https://factory-mcp.mp.${secrets.workName}.com.au/mcp";
-                };
-                lucid = {
-                  type = "http";
-                  url = "https://mcp.lucid.app/mcp";
-                };
-              }
-            else
-              { }
-          );
+          // {
+            atlassian = {
+              type = "http";
+              url = "https://mcp.atlassian.com/v1/mcp";
+            };
+            figma = {
+              type = "http";
+              url = "https://mcp.figma.com/mcp";
+            };
+            factory = {
+              type = "http";
+              url = "https://factory-mcp.mp.${secrets.workName}.com.au/mcp";
+            };
+            lucid = {
+              type = "http";
+              url = "https://mcp.lucid.app/mcp";
+            };
+          };
           agents = {
             ponytail = ../agent-ponytail.md;
           };

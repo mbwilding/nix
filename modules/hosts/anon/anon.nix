@@ -1,8 +1,4 @@
-{ inputs, ... }:
-
 let
-  arch = "x86_64-linux";
-  hostName = "anon";
   primaryMonitor = "HDMI-A-1";
   features = [
     "appimage"
@@ -29,7 +25,6 @@ let
     "system-default"
     "ucodenix"
     "user-mbwilding"
-    "user-work"
     "vm-curator"
     "vscode"
     "waydroid"
@@ -43,9 +38,7 @@ let
     # "niri"
   ];
 
-  featureModules = inputs.self.lib.mkFeatures features;
-
-  homeManagerExtraModules = [
+  homeModules = [
     {
       _module.args.primaryMonitor = primaryMonitor;
     }
@@ -71,78 +64,73 @@ let
       }
     )
   ];
-
-  homeManagerModules = featureModules.homeManager ++ homeManagerExtraModules;
 in
 {
-  flake.modules.nixos.${hostName} =
-    {
-      lib,
-      pkgs,
-      ...
-    }:
-    let
-      kernel = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
-      # kernel = pkgs.linuxPackages_latest;
-    in
-    {
-      imports = featureModules.nixos ++ [
-        ./_audio.nix
-        ./_hardware-configuration.nix
-        ./_sunshine.nix
-      ];
+  hosts.anon = {
+    inherit features;
+    home.imports = homeModules;
 
-      home-manager.sharedModules = homeManagerModules;
+    nixos =
+      {
+        lib,
+        pkgs,
+        ...
+      }:
+      let
+        kernel = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
+        # kernel = pkgs.linuxPackages_latest;
+      in
+      {
+        imports = [
+          ./_audio.nix
+          ./_hardware-configuration.nix
+          ./_sunshine.nix
+        ];
 
-      boot.kernelPackages = kernel;
-      networking.hostName = hostName;
-      host = {
-        inherit primaryMonitor;
-        # keymap = "dvorak";
-        waylandSession.secondTty.enable = true;
-      };
-
-      systemd.services.wifi-disable-default = {
-        description = "Disable WiFi radio by default on boot";
-        after = [ "NetworkManager.service" ];
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = "${pkgs.networkmanager}/bin/nmcli radio wifi off";
+        boot.kernelPackages = kernel;
+        host = {
+          inherit primaryMonitor;
+          # keymap = "dvorak";
         };
-      };
 
-      hardware = {
-        xone.enable = true;
-        xpad-noone.enable = false;
-        nvidia-container-toolkit.enable = true;
-      };
+        systemd.services.wifi-disable-default = {
+          description = "Disable WiFi radio by default on boot";
+          after = [ "NetworkManager.service" ];
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.networkmanager}/bin/nmcli radio wifi off";
+          };
+        };
 
-      services = {
         hardware = {
-          openrgb.enable = true;
+          xone.enable = true;
+          xpad-noone.enable = false;
+          nvidia-container-toolkit.enable = true;
         };
-      };
 
-      programs = {
-        bazecor = {
-          enable = true;
-          package = pkgs.bazecor.overrideAttrs (old: {
-            buildCommand =
-              lib.replaceStrings
-                [
-                  "--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true"
-                ]
-                [ "--ozone-platform=x11" ]
-                old.buildCommand;
-          });
+        services = {
+          hardware = {
+            openrgb.enable = true;
+          };
         };
+
+        programs = {
+          bazecor = {
+            enable = true;
+            package = pkgs.bazecor.overrideAttrs (old: {
+              buildCommand =
+                lib.replaceStrings
+                  [
+                    "--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true"
+                  ]
+                  [ "--ozone-platform=x11" ]
+                  old.buildCommand;
+            });
+          };
+        };
+
+        system.stateVersion = "26.05";
       };
-
-      system.stateVersion = "26.05";
-    };
-
-  flake.nixosConfigurations = inputs.self.lib.mkNixOS arch hostName;
-
-  flake.homeConfigurations = inputs.self.lib.mkHomeManager arch hostName homeManagerModules;
+  };
 }

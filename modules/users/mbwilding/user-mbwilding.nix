@@ -3,29 +3,16 @@
 let
   user = "mbwilding";
   userId = 1000;
-  secrets = import ../../nix/_secrets.nix;
 in
 {
   flake.modules.nixos."user-${user}" =
     {
-      config,
       pkgs,
+      secrets,
       ...
     }:
     {
       custom.managedUsers = [ user ];
-
-      security.sudo.extraRules = [
-        {
-          users = [ user ];
-          commands = [
-            {
-              command = "/run/wrappers/bin/su - ${secrets.workId}";
-              options = [ "NOPASSWD" ];
-            }
-          ];
-        }
-      ];
 
       users = {
         users.${user} = {
@@ -54,45 +41,80 @@ in
         };
       };
 
-      home-manager.users.${user} = {
-        imports = [ inputs.self.modules.homeManager.${user} ];
-        _module.args.secrets = config._module.args.secrets;
-        _module.args.work = false;
-        _module.args.pkgsMaster = import inputs.nixpkgs-master {
-          system = config.nixpkgs.hostPlatform.system;
-          config.allowUnfree = true;
-        };
-        _module.args.pkgsStable = import inputs.nixpkgs-stable {
-          system = config.nixpkgs.hostPlatform.system;
-          config.allowUnfree = true;
-        };
-      };
+      home-manager.users.${user}.imports = [ inputs.self.modules.homeManager.${user} ];
     };
 
   flake.modules.homeManager.${user} =
     { secrets, ... }:
+    let
+      mcpServers = {
+        github-personal = {
+          type = "http";
+          url = "https://api.githubcopilot.com/mcp";
+          headers = {
+            Authorization = "Bearer ${secrets.githubPersonalToken}";
+          };
+        };
+        github-work = {
+          type = "http";
+          url = "https://api.githubcopilot.com/mcp";
+          headers = {
+            Authorization = "Bearer ${secrets.githubWorkToken}";
+          };
+        };
+        atlassian = {
+          type = "http";
+          url = "https://mcp.atlassian.com/v1/mcp";
+        };
+        lucid = {
+          type = "http";
+          url = "https://mcp.lucid.app/mcp";
+        };
+        figma = {
+          type = "http";
+          url = "https://mcp.figma.com/mcp";
+        };
+      };
+    in
     {
       imports = [
         inputs.self.modules.homeManager.cli
+        inputs.self.modules.homeManager.copilot-cli
+        inputs.self.modules.homeManager.power-platform-toolbox
         ./_aws.nix
         ./_git.nix
-        (import ../work/_power-platform-toolbox.nix { inherit inputs; })
+        ./_jfrog.nix
+        ./_k9s.nix
+        ./_lazysql.nix
+        ./_package-managers.nix
         ./_ssh.nix
       ];
 
       news.display = "silent";
 
-      programs.mcp = {
-        enable = true;
-        servers = {
-          github = {
-            type = "http";
-            url = "https://api.githubcopilot.com/mcp";
-            headers = {
-              Authorization = "Bearer ${secrets.githubPersonalToken}";
-            };
-          };
+      programs = {
+        mcp = {
+          enable = true;
+          servers = mcpServers;
         };
+
+        fish.interactiveShellInit = ''
+          function __repo_tokens --on-variable PWD
+            if string match -qi -- "*${secrets.workName}*" (command git remote get-url origin 2>/dev/null)
+              set -gx GITHUB_TOKEN ${secrets.githubWorkToken}
+              set -gx GITLAB_TOKEN ${secrets.gitlabWorkToken}
+            else
+              set -gx GITHUB_TOKEN ${secrets.githubPersonalToken}
+              set -gx GITLAB_TOKEN ${secrets.gitlabPersonalToken}
+            end
+          end
+          __repo_tokens
+        '';
+
+        github-copilot-cli.mcpServers = removeAttrs mcpServers [
+          "github-personal"
+          "github-work"
+        ];
       };
 
       home = {
@@ -100,7 +122,7 @@ in
         homeDirectory = "/home/${user}";
 
         shellAliases = {
-          ${secrets.workId} = "sudo su - ${secrets.workId}";
+          azl = "az login --scope https://graph.microsoft.com/.default --allow-no-subscriptions";
         };
 
         sessionVariables = {
@@ -112,7 +134,7 @@ in
           GITHUB_TOKEN = secrets.githubPersonalToken;
           GITLAB_TOKEN = secrets.gitlabPersonalToken;
           OPENAI_API_KEY = secrets.openAiKey;
-          PULUMI_ACCESS_TOKEN = secrets.pulumiToken;
+          PULUMI_CONFIG_PASSPHRASE = "";
           STEAM_API_KEY = secrets.steamToken;
           WEATHER_API_TOKEN = secrets.weatherKey;
         };

@@ -46,7 +46,6 @@ secrets=(
   "OpenAI|credential|$HOME/.secrets/openai"
   "Packages|json|$HOME/.secrets/packages.json"
   "Password|credential|$HOME/.secrets/password"
-  "Pulumi|credential|$HOME/.secrets/pulumi"
   "Reaper|reaper-license.rk|$HOME/.config/REAPER/reaper-license.rk"
   "Reaper|reaper-reginfo2.ini|$HOME/.config/REAPER/reaper-reginfo2.ini"
   "Steam|credential|$HOME/.secrets/steam"

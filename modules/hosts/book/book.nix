@@ -1,8 +1,6 @@
 { inputs, ... }:
 
 let
-  arch = "x86_64-linux";
-  hostName = "book";
   primaryMonitor = "eDP-1";
 
   features = [
@@ -28,9 +26,7 @@ let
     "wireshark"
   ];
 
-  featureModules = inputs.self.lib.mkFeatures features;
-
-  homeManagerExtraModules = [
+  homeModules = [
     {
       _module.args.primaryMonitor = primaryMonitor;
     }
@@ -44,26 +40,24 @@ let
       }
     )
   ];
-
-  homeManagerModules = featureModules.homeManager ++ homeManagerExtraModules;
 in
 {
-  flake.modules.nixos.${hostName} =
-    { ... }:
-    {
-      imports = featureModules.nixos ++ [
+  hosts.book = {
+    inherit features;
+    home.imports = homeModules;
+
+    nixos = {
+      imports = [
         ./_hardware-configuration.nix
         ./_audio.nix
         inputs.nixos-hardware.nixosModules.microsoft-surface-pro-intel
       ];
 
       hardware.microsoft-surface.kernelVersion = "stable";
-      home-manager.sharedModules = homeManagerModules;
       host = {
         # keymap = "dvorak";
         inherit primaryMonitor;
       };
-      networking.hostName = hostName;
 
       services = {
         upower.enable = true;
@@ -71,8 +65,5 @@ in
 
       system.stateVersion = "26.05";
     };
-
-  flake.nixosConfigurations = inputs.self.lib.mkNixOS arch hostName;
-
-  flake.homeConfigurations = inputs.self.lib.mkHomeManager arch hostName homeManagerModules;
+  };
 }

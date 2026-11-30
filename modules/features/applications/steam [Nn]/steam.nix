@@ -58,7 +58,6 @@
     {
       pkgs,
       lib,
-      work,
       ...
     }:
     let
@@ -443,7 +442,7 @@
         USEGAMESCOPEWSI="1"
       '';
     in
-    lib.mkIf (!work) {
+    {
       home.activation.steamtinkerlaunchDefaultTemplate = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         target="$HOME/.config/steamtinkerlaunch/default_template.conf"
         if [ ! -e "$target" ]; then

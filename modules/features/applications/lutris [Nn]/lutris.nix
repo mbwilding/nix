@@ -14,12 +14,10 @@
   flake.modules.homeManager.lutris =
     {
       pkgs,
-      lib,
-      work,
       ...
     }:
     {
-      programs = lib.mkIf (!work) {
+      programs = {
         lutris = {
           enable = true;
           protonPackages = [
