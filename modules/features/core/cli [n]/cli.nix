@@ -13,6 +13,7 @@
       files
       fzf
       gh
+      glab
       git
       lazygit
       lazysql

@@ -98,19 +98,6 @@ in
           servers = mcpServers;
         };
 
-        fish.interactiveShellInit = ''
-          function __repo_tokens --on-variable PWD
-            if string match -qi -- "*${secrets.workName}*" (command git remote get-url origin 2>/dev/null)
-              set -gx GITHUB_TOKEN ${secrets.githubWorkToken}
-              set -gx GITLAB_TOKEN ${secrets.gitlabWorkToken}
-            else
-              set -gx GITHUB_TOKEN ${secrets.githubPersonalToken}
-              set -gx GITLAB_TOKEN ${secrets.gitlabPersonalToken}
-            end
-          end
-          __repo_tokens
-        '';
-
         github-copilot-cli.mcpServers = removeAttrs mcpServers [
           "github-personal"
           "github-work"
@@ -131,8 +118,6 @@ in
           CARGO_REGISTRY_TOKEN = secrets.cargoToken;
           DEEPSEEK_API_KEY = secrets.deepSeekKey;
           ELEVENLABS_API_KEY = secrets.elevenLabsKey;
-          GITHUB_TOKEN = secrets.githubPersonalToken;
-          GITLAB_TOKEN = secrets.gitlabPersonalToken;
           OPENAI_API_KEY = secrets.openAiKey;
           PULUMI_CONFIG_PASSPHRASE = "";
           STEAM_API_KEY = secrets.steamToken;

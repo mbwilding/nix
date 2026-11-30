@@ -66,7 +66,8 @@ There is a single user, `mbwilding`, covering both personal and work use. Work i
 - ssh: `<workName>.github.com` / `<workName>.gitlab.com` host aliases use the work key, reached through git `insteadOf` rewrites
 - gh: the `gh` feature wraps the binary and sets `GH_TOKEN` from the work account when the `origin` remote contains `workName`, otherwise personal (port of the Windows `gh.ps1`)
 - git over HTTPS: `credential.useHttpPath` is on, so the wrapper's `auth git-credential` path picks the account from the request path (works for clones), falling back to `origin`
-- `GITHUB_TOKEN` / `GITLAB_TOKEN`: a fish `--on-variable PWD` hook in `user-mbwilding.nix` switches them per repo; non-fish shells get the personal defaults from `sessionVariables`
+- `GITHUB_TOKEN` is not exported; anything needing a GitHub token should use `gh auth token`
+- glab: the `glab` feature wraps the binary and sets `GITLAB_TOKEN` per command from `~/.secrets/gitlab-work` or `gitlab-personal` based on `origin`. `GITLAB_TOKEN` is not exported
 
 ## Insecure packages
 

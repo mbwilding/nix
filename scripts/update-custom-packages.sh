@@ -24,7 +24,7 @@ first_match() {
 # GitHub's unauthenticated API is limited to 60 req/hr; use a token if one is
 # available so repeated runs don't exhaust it. Never fatal if none is found.
 github_auth_header() {
-  local token="${GITHUB_TOKEN_PERSONAL:-${GITHUB_TOKEN:-${GH_TOKEN:-}}}"
+  local token="${GITHUB_TOKEN:-${GH_TOKEN:-}}"
   if [[ -z "$token" ]] && command -v gh >/dev/null; then
     token=$(gh auth token 2>/dev/null || true)
   fi
