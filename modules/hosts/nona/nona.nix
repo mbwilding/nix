@@ -16,7 +16,6 @@ let
     "obs"
     "podman"
     "printing"
-    "proxy"
     "qemu"
     "ryzen"
     "swap"

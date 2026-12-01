@@ -15,7 +15,6 @@ let
     "mpv"
     "podman"
     "printing"
-    "proxy"
     "swap"
     "system-default"
     "user-mbwilding"

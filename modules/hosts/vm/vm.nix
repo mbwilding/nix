@@ -5,7 +5,6 @@
       "claude-code"
       "development"
       "podman"
-      "proxy"
       "system-default"
       "ucodenix"
       "user-mbwilding"

@@ -6,7 +6,6 @@ let
     "wsl-nona"
     "wsl-surface"
   ];
-  noProxyHosts = [ "wsl-surface" ];
   gatewayHosts = [ "wsl-surface" ];
   stateVersion = "26.05";
 
@@ -27,7 +26,6 @@ in
   hosts = lib.genAttrs hostNames (hostName: {
     features =
       features
-      ++ lib.optional (!(builtins.elem hostName noProxyHosts)) "proxy"
       ++ lib.optional (builtins.elem hostName gatewayHosts) "work-gateway";
     home.imports = [ ./_shells.nix ];
 
@@ -73,12 +71,6 @@ in
         users.groups.podman-machine.gid = 10;
         custom.availableGroups = [ "podman-machine" ];
         virtualisation.podman.dockerSocket.enable = lib.mkForce false;
-
-        # Without NetworkManager the proxy feature runs dnsmasq, which forwards the rest to WSL's resolver
-        wsl.wslConf.network.generateResolvConf = lib.mkIf (!(builtins.elem hostName noProxyHosts)) false;
-        services.dnsmasq.settings.server = lib.mkIf (!(builtins.elem hostName noProxyHosts)) [
-          "10.255.255.254"
-        ];
 
         # NAT rewrites source ports, so the NAS must allow non-root mounts
         fileSystems = lib.genAttrs [ "/mnt/common" "/mnt/mbwilding" "/mnt/nextcloud" ] (_: {

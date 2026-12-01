@@ -6,7 +6,6 @@ let
     "claude-code"
     "development"
     # "podman"
-    # "proxy"
     # "system-default" # Don't enable
     "system-base"
     # "ucodenix"
