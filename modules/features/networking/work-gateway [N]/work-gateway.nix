@@ -23,7 +23,7 @@
         peers = [
           {
             # UDM
-            publicKey = secrets.wireguardServerPeerPublicKey;
+            publicKey = secrets.workGatewayUdmPublicKey;
             allowedIPs = [ "${subnet}.2/32" ];
             endpoint = udmEndpoint;
             persistentKeepalive = 25;

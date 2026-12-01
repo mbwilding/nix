@@ -68,8 +68,10 @@ in
   wireguardPrivateKey = read "home-wireguard-private-key";
   wireguardPublicKey = read "home-wireguard-public-key";
   wireguardEndpoint = read "home-wireguard-endpoint";
-  wireguardServerPeerPublicKey = read "surface-wireguard-peer-public-key";
   vpsIp = read "vps-ip";
+
+  # Work gateway
+  workGatewayUdmPublicKey = read "work-gateway-udm-public-key";
 
   # AWS
   aws = readJSON "aws.json";
