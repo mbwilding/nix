@@ -3,15 +3,46 @@
 {
   flake.modules.homeManager.claude-code =
     {
+      pkgs,
       secrets,
       pkgsMaster,
       ...
     }:
+
+    let
+      wrapper = pkgs.writeShellScript "claude" ''
+        claude=${pkgsMaster.claude-code}/bin/claude
+        if [ -z "''${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
+          account=''${CLAUDE_ACCOUNT:-}
+          if [ -z "$account" ]; then
+            account=personal
+            if git remote get-url origin 2>/dev/null | grep -qiF ${secrets.workName}; then
+              account=work
+            fi
+          fi
+          if token=$(cat "$HOME/.secrets/claude-$account" 2>/dev/null) && [ -n "$token" ]; then
+            export CLAUDE_CODE_OAUTH_TOKEN=$token
+            unset ANTHROPIC_API_KEY
+          fi
+        fi
+        exec "$claude" "$@"
+      '';
+
+      package = pkgs.symlinkJoin {
+        name = "claude-code-${pkgsMaster.claude-code.version}";
+        inherit (pkgsMaster.claude-code) version meta;
+        paths = [ pkgsMaster.claude-code ];
+        postBuild = ''
+          rm $out/bin/claude
+          ln -s ${wrapper} $out/bin/claude
+        '';
+      };
+    in
     {
       programs = {
         claude-code = {
           enable = true;
-          package = pkgsMaster.claude-code;
+          inherit package;
           context = ../context.md;
           settings = {
             includeCoAuthoredBy = false;
