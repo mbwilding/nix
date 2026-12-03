@@ -27,7 +27,7 @@
           [*.{ts,tsx,js,css,scss,html}]
           quote_type = single
 
-          [*.{yaml,yml,nix}]
+          [*.{yaml,yml,nix,daw}]
           tab_width = 2
           indent_size = 2
 

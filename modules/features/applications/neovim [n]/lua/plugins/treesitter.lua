@@ -9,6 +9,7 @@ return {
         vim.filetype.add({
             extension = {
                 csproj = "xml",
+                daw = "yaml",
                 esproj = "xml",
                 keymap = "c",
                 mdx = "markdown",
