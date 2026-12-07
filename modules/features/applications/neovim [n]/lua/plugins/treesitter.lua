@@ -16,6 +16,8 @@ return {
                 uproject = "json",
                 wsdl = "xml",
                 xdf = "xml",
+                daw = "yml",
+                dawchain = "yml",
             },
         })
 

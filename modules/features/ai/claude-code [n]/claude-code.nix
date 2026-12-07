@@ -12,15 +12,10 @@
     let
       wrapper = pkgs.writeShellScript "claude" ''
         claude=${pkgsMaster.claude-code}/bin/claude
-        if [ -z "''${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
-          account=''${CLAUDE_ACCOUNT:-}
-          if [ -z "$account" ]; then
-            account=personal
-            if git remote get-url origin 2>/dev/null | grep -qiF ${secrets.workName}; then
-              account=work
-            fi
-          fi
-          if token=$(cat "$HOME/.secrets/claude-$account" 2>/dev/null) && [ -n "$token" ]; then
+        if [ -z "''${CLAUDE_CODE_OAUTH_TOKEN:-}" ] \
+          && git remote get-url origin 2>/dev/null | grep -qiF ${secrets.workName}; then
+          token=$(cat "$HOME/.secrets/claude-work" 2>/dev/null) || token=
+          if [ -n "$token" ]; then
             export CLAUDE_CODE_OAUTH_TOKEN=$token
             unset ANTHROPIC_API_KEY
           fi
