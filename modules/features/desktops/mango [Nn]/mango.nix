@@ -147,7 +147,7 @@
           gap_outer_horizontal = 0;
           gap_outer_vertical = 0;
           focused_opacity = 1.0;
-          unfocused_opacity = 0.98;
+          unfocused_opacity = 1.0;
 
           animations = 1;
           layer_animations = 1;
@@ -166,6 +166,7 @@
           numlock_on = 0;
           sloppy_focus = 0;
           focus_cross_monitor = 1;
+          exchange_cross_monitor = 1;
           warp_cursor = 0;
           cursor_hide_on_keypress = 1;
           mouse_accel_profile = 1;
