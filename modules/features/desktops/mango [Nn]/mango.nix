@@ -166,7 +166,6 @@
           numlock_on = 0;
           sloppy_focus = 0;
           focus_cross_monitor = 1;
-          exchange_cross_monitor = 1;
           warp_cursor = 0;
           cursor_hide_on_keypress = 1;
           mouse_accel_profile = 1;
