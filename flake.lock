@@ -206,6 +206,26 @@
         "type": "github"
       }
     },
+    "fonts": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796637314,
+        "narHash": "sha256-zkzMaf99vAi4Bcis2BU7Od5p9v0KASRwdC6pTsKa3i0=",
+        "owner": "mbwilding",
+        "repo": "fonts",
+        "rev": "cd446b2b9ac632a576241d03203ec8bf96b769d4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mbwilding",
+        "repo": "fonts",
+        "type": "github"
+      }
+    },
     "gronk": {
       "inputs": {
         "nixpkgs": [
@@ -812,7 +832,7 @@
     "power-platform-toolbox": {
       "inputs": {
         "nixpkgs": [
-          "nixpkgs"
+          "nixpkgs-stable"
         ],
         "pnpm2nix": "pnpm2nix"
       },
@@ -858,6 +878,7 @@
         "epic-games-launcher": "epic-games-launcher",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
+        "fonts": "fonts",
         "gronk": "gronk",
         "home-manager": "home-manager",
         "import-tree": "import-tree",

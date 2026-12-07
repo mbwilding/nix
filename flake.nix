@@ -96,9 +96,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    fonts = {
+      url = "github:mbwilding/fonts";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     power-platform-toolbox = {
       url = "github:PowerPlatformToolBox/desktop-app";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
     # TODO: github:robbert-vdh/yabridge once https://github.com/robbert-vdh/yabridge/pull/519 is merged

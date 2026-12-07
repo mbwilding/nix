@@ -5,7 +5,7 @@
     { pkgs, ... }:
     let
       inherit (inputs.neospleen.packages.${pkgs.stdenv.hostPlatform.system}) neospleen neospleen-nerdfont;
-      microsoft-fonts = pkgs.callPackage ./_microsoft-fonts.nix { };
+      microsoft-fonts = inputs.fonts.packages.${pkgs.stdenv.hostPlatform.system}.default;
     in
     {
       fonts = {
