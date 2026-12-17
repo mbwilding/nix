@@ -9,6 +9,7 @@
     {
       programs.codex = {
         enable = true;
+        mutableSettings = true;
         context = ../context.md;
         settings = {
           approval_policy = "never";
