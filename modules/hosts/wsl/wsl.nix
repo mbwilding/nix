@@ -12,6 +12,7 @@ let
   features = [
     "appimage"
     "claude-code"
+    "codex"
     "cli"
     "development"
     "fonts"

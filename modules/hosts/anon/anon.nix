@@ -3,6 +3,7 @@ let
   features = [
     "appimage"
     "audio"
+    "chatgpt"
     "claude-code"
     "development"
     "flatpak"

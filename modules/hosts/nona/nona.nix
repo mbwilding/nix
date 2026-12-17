@@ -5,6 +5,7 @@ let
     "appimage"
     "audio"
     "claude-code"
+    "codex"
     "development"
     "flatpak"
     "gaming"

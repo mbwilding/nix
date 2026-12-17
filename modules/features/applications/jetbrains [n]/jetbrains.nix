@@ -14,7 +14,7 @@
       dotnet = config.custom.dotnet.sdk;
       rider = pkgs.symlinkJoin {
         name = "rider-wrapped";
-        paths = [ pkgs.jetbrains.rider ];
+        paths = [ pkgs.rider ];
         nativeBuildInputs = [ pkgs.makeWrapper ];
         postBuild = ''
           wrapProgram $out/rider/bin/rider \
@@ -31,7 +31,7 @@
     in
     {
       home.packages = [
-        pkgs.jetbrains.datagrip
+        pkgs.datagrip
         rider
       ];
     };
