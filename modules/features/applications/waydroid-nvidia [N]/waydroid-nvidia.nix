@@ -20,6 +20,7 @@
       systemd.user.services.wd-venus = {
         description = "Venus vtest render server for waydroid-nvidia";
         wantedBy = [ "default.target" ];
+        unitConfig.ConditionUser = "!greeter";
         serviceConfig = {
           Type = "simple";
           ExecStart = "${wnv}/lib/waydroid-nvidia/virgl_test_server --venus --multi-clients --socket-path /run/waydroid-venus/venus.sock";
