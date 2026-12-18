@@ -399,6 +399,35 @@ update_npm_file() {
     echo "    FAILED to regenerate lock file / npmDepsHash for $pname; left as-is"
 }
 
+update_dtctl_vendor_hash() {
+  local file="$1" cur_hash got fake
+  fake="sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+
+  cur_hash=$(first_match '(?<=vendorHash = ")sha256-[^"]+' "$file")
+  if [[ -z "$cur_hash" ]]; then
+    echo "  skip: no dtctl vendorHash found"
+    return
+  fi
+
+  got=$(nix build --no-link --impure --expr "
+    let f = builtins.getFlake \"path:$root\";
+    in (f.inputs.dtctl.packages.\${builtins.currentSystem}.default.overrideAttrs (_: { vendorHash = \"$fake\"; })).goModules
+  " 2>&1 | sed -nE 's/^[[:space:]]*got:[[:space:]]*(sha256-[^[:space:]]+).*/\1/p' | head -1 || true)
+
+  if [[ -z "$got" ]]; then
+    echo "  skip: could not compute dtctl vendorHash"
+    return
+  fi
+
+  if [[ "$got" == "$cur_hash" ]]; then
+    echo "  up to date ($cur_hash) [dtctl vendorHash]"
+    return
+  fi
+
+  echo "  dtctl vendorHash: $cur_hash -> $got"
+  sed -i "s#$cur_hash#$got#" "$file"
+}
+
 main() {
   local files file
   mapfile -t files < <(find "$search_dir" -type f \( -name '_*.nix' -o -name 'gpu-unlock.nix' \) | sort)
@@ -421,6 +450,16 @@ main() {
       echo "  skip: no recognized updater pattern (likely wraps an existing nixpkgs package)"
     fi
   done
+
+  # Hand-maintained overrides of packages that live inside host/feature modules
+  local bazecor_file="$search_dir/hosts/anon/anon.nix"
+  echo "==> ${bazecor_file#"$root"/} (bazecor override)"
+  update_github_release_file "$bazecor_file"
+
+  local dtctl_file
+  dtctl_file=$(find "$search_dir/features/core" -type f -name cli.nix | head -1)
+  echo "==> ${dtctl_file#"$root"/} (dtctl vendorHash)"
+  update_dtctl_vendor_hash "$dtctl_file"
 }
 
 main "$@"

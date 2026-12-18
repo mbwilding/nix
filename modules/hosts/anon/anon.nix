@@ -118,14 +118,12 @@ in
         programs = {
           bazecor = {
             enable = true;
-            package = pkgs.bazecor.overrideAttrs (old: {
-              buildCommand =
-                lib.replaceStrings
-                  [
-                    "--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true"
-                  ]
-                  [ "--ozone-platform=x11" ]
-                  old.buildCommand;
+            package = pkgs.bazecor.overrideAttrs (_: rec {
+              version = "1.14.0";
+              src = pkgs.fetchurl {
+                url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
+                hash = "sha256-h/exwZFl/v2sxRlF/gmvQAKol+EioUgwsnKWH9kP7Dc=";
+              };
             });
           };
         };
