@@ -123,6 +123,7 @@ in
         roles = [
           "read"
           "power-elevated"
+          "secrets-elevated"
           "rds"
         ];
       }
@@ -133,6 +134,7 @@ in
         roles = [
           "read"
           "power-elevated"
+          "secrets-elevated"
           "rds"
         ];
       }
