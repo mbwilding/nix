@@ -87,8 +87,8 @@
               layout = "us";
               variant = config.keymap.xkbVariant;
             };
-            repeat-rate = 63;
-            repeat-delay = 195;
+            repeat-rate = 30;
+            repeat-delay = 500;
           };
 
           mouse = {

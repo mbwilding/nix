@@ -233,8 +233,8 @@
 
         input = {
           keyboard = {
-            repeatRate = 67.0;
-            repeatDelay = 195;
+            repeatRate = 30.0;
+            repeatDelay = 500;
           };
 
           # ~/.config/kcminputrc has the [vendorId] and [productId]

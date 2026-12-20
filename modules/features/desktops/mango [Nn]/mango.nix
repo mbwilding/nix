@@ -161,8 +161,8 @@
           # Input
           xkb_rules_layout = "us";
           xkb_rules_variant = config.keymap.xkbVariant;
-          repeat_rate = 63;
-          repeat_delay = 195;
+          repeat_rate = 30;
+          repeat_delay = 500;
           numlock_on = 0;
           sloppy_focus = 0;
           focus_cross_monitor = 1;

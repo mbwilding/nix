@@ -183,8 +183,8 @@
 
               resolve_binds_by_sym = true;
 
-              repeat_rate = 63;
-              repeat_delay = 195;
+              repeat_rate = 30;
+              repeat_delay = 500;
 
               sensitivity = 0;
               force_no_accel = true;
