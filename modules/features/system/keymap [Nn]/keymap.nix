@@ -5,12 +5,7 @@ let
 in
 {
   flake.modules.nixos.keymap =
-    {
-      lib,
-      config,
-      pkgs,
-      ...
-    }:
+    { lib, config, ... }:
     {
       options.host.keymap = lib.mkOption {
         type = lib.types.enum [
@@ -21,24 +16,10 @@ in
         description = "Keyboard layout for the console, X/Wayland and compositors.";
       };
 
-      config = lib.mkMerge [
-        (lib.mkIf (config.host.keymap == "dvorak") {
-          console.keyMap = "dvorak";
-          services.xserver.xkb.variant = "dvorak";
-        })
-        {
-          systemd.services.console-key-repeat = {
-            description = "Console key repeat matching Windows defaults";
-            wantedBy = [ "multi-user.target" ];
-            after = [ "systemd-vconsole-setup.service" ];
-            serviceConfig = {
-              Type = "oneshot";
-              RemainAfterExit = true;
-              ExecStart = "${pkgs.kbd}/bin/kbdrate -s -d 500 -r 30.0";
-            };
-          };
-        }
-      ];
+      config = lib.mkIf (config.host.keymap == "dvorak") {
+        console.keyMap = "dvorak";
+        services.xserver.xkb.variant = "dvorak";
+      };
     };
 
   flake.modules.homeManager.keymap =
