@@ -26,6 +26,22 @@ in
       };
       includes = [
         {
+          condition = "hasconfig:remote.*.url:https://github.com/${work}/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
+          condition = "hasconfig:remote.*.url:https://github.com/${work}-shared-platform/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
+          condition = "hasconfig:remote.*.url:ssh://git@github.com/${work}/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
+          condition = "hasconfig:remote.*.url:ssh://git@github.com/${work}-shared-platform/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
           condition = "hasconfig:remote.*.url:git@github.com:${work}/**";
           path = "~/.config/git/config-work-long";
         }
