@@ -28,7 +28,10 @@ in
     features =
       features
       ++ lib.optional (builtins.elem hostName gatewayHosts) "work-gateway";
-    home.imports = [ ./_shells.nix ];
+    home.imports = [
+      ./_aws.nix
+      ./_shells.nix
+    ];
 
     nixos =
       { pkgs, ... }:
