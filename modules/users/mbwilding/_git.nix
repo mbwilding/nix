@@ -23,17 +23,33 @@ in
             insteadOf = "git@gitlab.com:${work}/";
           };
         };
-        includeIf = {
-          "hasconfig:remote.*.url:git@github.com:${work}/**".path = "~/.config/git/config-work-long";
-          "hasconfig:remote.*.url:git@github.com:${work}-shared-platform/**".path =
-            "~/.config/git/config-work-long";
-          "hasconfig:remote.*.url:git@${work}.github.com:**".path = "~/.config/git/config-work-long";
-          "hasconfig:remote.*.url:git@ssh.dev.azure.com:v*/${lib.toUpper work}/**".path =
-            "~/.config/git/config-work-long";
-          "hasconfig:remote.*.url:git@gitlab.com:${work}/**".path = "~/.config/git/config-work-short";
-          "hasconfig:remote.*.url:git@${work}.gitlab.com:**".path = "~/.config/git/config-work-short";
-        };
       };
+      includes = [
+        {
+          condition = "hasconfig:remote.*.url:git@github.com:${work}/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
+          condition = "hasconfig:remote.*.url:git@github.com:${work}-shared-platform/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
+          condition = "hasconfig:remote.*.url:git@${work}.github.com:*/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
+          condition = "hasconfig:remote.*.url:git@ssh.dev.azure.com:v*/${lib.toUpper work}/**";
+          path = "~/.config/git/config-work-long";
+        }
+        {
+          condition = "hasconfig:remote.*.url:git@gitlab.com:${work}/**";
+          path = "~/.config/git/config-work-short";
+        }
+        {
+          condition = "hasconfig:remote.*.url:git@${work}.gitlab.com:*/**";
+          path = "~/.config/git/config-work-short";
+        }
+      ];
     };
   };
 
