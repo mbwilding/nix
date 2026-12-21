@@ -324,6 +324,8 @@
           enable = true;
           defaultApplications = {
             "inode/directory" = "thunar.desktop";
+            "x-scheme-handler/http" = "com.google.Chrome.desktop";
+            "x-scheme-handler/https" = "com.google.Chrome.desktop";
 
             "image/png" = "imv.desktop";
             "image/jpeg" = "imv.desktop";
