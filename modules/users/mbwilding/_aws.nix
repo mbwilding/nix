@@ -284,6 +284,13 @@ in
         role_session_name = "admin";
       }
 
+      // mkAssumeRoleProfile {
+        name = "ss-sa";
+        source_profile = "ss";
+        role = s.special_roles.sa;
+        role_session_name = "admin";
+      }
+
       // mkProfile {
         name = "gc";
         account_id = s.accounts.gc;
