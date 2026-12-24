@@ -1,19 +1,19 @@
-{ lib, ... }:
+{ lib, primaryMonitor, ... }:
 
 {
   programs.niri.settings = {
     outputs = {
-      "Lenovo Group Limited 0x8AC2 Unknown" = {
+      ${primaryMonitor} = {
         mode = {
-          width = 2944;
-          height = 1840;
-          refresh = 89.999;
+          width = 2560;
+          height = 1600;
+          refresh = 240.0;
         };
         position = {
           x = 0;
           y = 0;
         };
-        scale = 1.33;
+        scale = 1.0;
       };
       "HDMI-A-1" = {
         mode = {
@@ -22,7 +22,7 @@
           refresh = 120.0;
         };
         position = {
-          x = -813;
+          x = -640;
           y = -2160;
         };
         scale = 1.0;
@@ -55,31 +55,23 @@
 
     workspaces = {
       "1" = {
-        open-on-output = "Lenovo Group Limited 0x8AC2 Unknown";
+        open-on-output = primaryMonitor;
       };
       "2" = {
-        open-on-output = "Lenovo Group Limited 0x8AC2 Unknown";
+        open-on-output = primaryMonitor;
       };
       "3" = {
-        open-on-output = "Lenovo Group Limited 0x8AC2 Unknown";
+        open-on-output = primaryMonitor;
       };
       "4" = {
-        open-on-output = "Lenovo Group Limited 0x8AC2 Unknown";
+        open-on-output = primaryMonitor;
       };
       "5" = {
-        open-on-output = "Lenovo Group Limited 0x8AC2 Unknown";
+        open-on-output = primaryMonitor;
       };
     };
 
     spawn-at-startup = lib.mkAfter [
-      {
-        command = [
-          "brightnessctl"
-          "set"
-          "--device=platform::micmute"
-          "0"
-        ];
-      }
       {
         command = [
           "niri"

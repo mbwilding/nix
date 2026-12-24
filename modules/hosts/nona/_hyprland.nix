@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, primaryMonitor, ... }:
 
 {
   wayland.windowManager.hyprland = {
@@ -6,11 +6,10 @@
       monitor = lib.mkAfter [
         # Internal
         {
-          # output = "eDP-1";
-          output = "desc:Lenovo Group Limited 0x8AC2";
-          mode = "2944x1840@90";
+          output = primaryMonitor;
+          mode = "2560x1600@240";
           position = "0x0";
-          scale = 1.33;
+          scale = 1.0;
           transform = 0;
           bitdepth = 10;
           supports_wide_color = 1;
@@ -21,7 +20,7 @@
           # output = "HDMI-A-1";
           output = "desc:GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO48U SN20430B0000";
           mode = "3840x2160@120.00";
-          position = "-813x-2160"; # Below
+          position = "-640x-2160";
           scale = 1.0;
           transform = 0;
           vrr = 3;
@@ -50,28 +49,28 @@
       workspace_rule = lib.mkAfter [
         {
           workspace = 1;
-          monitor = "desc:Lenovo Group Limited 0x8AC2";
+          monitor = primaryMonitor;
           persistent = true;
           default = true;
         }
         {
           workspace = 2;
-          monitor = "desc:Lenovo Group Limited 0x8AC2";
+          monitor = primaryMonitor;
           persistent = true;
         }
         {
           workspace = 3;
-          monitor = "desc:Lenovo Group Limited 0x8AC2";
+          monitor = primaryMonitor;
           persistent = true;
         }
         {
           workspace = 4;
-          monitor = "desc:Lenovo Group Limited 0x8AC2";
+          monitor = primaryMonitor;
           persistent = true;
         }
         {
           workspace = 5;
-          monitor = "desc:Lenovo Group Limited 0x8AC2";
+          monitor = primaryMonitor;
           persistent = true;
         }
       ];
@@ -79,7 +78,6 @@
 
     extraConfig = lib.mkAfter ''
       hl.on("hyprland.start", function()
-        hl.exec_cmd("brightnessctl set --device=platform::micmute 0")
         hl.exec_cmd("hyprctl dispatch 'hl.dsp.focus({ workspace = \"1\" })'")
       end)
 

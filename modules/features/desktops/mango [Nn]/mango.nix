@@ -286,7 +286,7 @@
           ];
 
           switchbind = [
-            "lid_on,spawn_shell,noctalia msg session lock && noctalia msg dpms-off && [ $(cat /sys/class/power_supply/AC/online) -eq 0 ] && systemctl suspend"
+            "lid_on,spawn_shell,noctalia msg session lock && noctalia msg dpms-off && ! systemd-ac-power && systemctl suspend"
             "lid_off,spawn,noctalia msg dpms-on"
           ];
         };
