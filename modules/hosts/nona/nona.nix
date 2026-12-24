@@ -24,6 +24,7 @@ let
     "printing"
     "qemu"
     "ryzen"
+    "secure-boot"
     "swap"
     "system-default"
     "ucodenix"
@@ -87,6 +88,7 @@ in
         ];
 
         boot.kernelPackages = kernel;
+        boot.consoleLogLevel = 0;
 
         boot.extraModprobeConfig = ''
           options mt7925e disable_aspm=Y
