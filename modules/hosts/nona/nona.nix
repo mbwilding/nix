@@ -10,7 +10,9 @@ let
     "development"
     "flatpak"
     "gaming"
+    "gpu-amd"
     "gpu-nvidia"
+    "gpu-nvidia-prime"
     "gpu-unlock"
     "gui"
     "keyd-dvorak"
@@ -80,7 +82,7 @@ in
       {
         imports = [
           ./_hardware-configuration.nix
-          # ./_audio.nix
+          ./_audio.nix
         ];
 
         boot.kernelPackages = kernel;
@@ -102,6 +104,11 @@ in
 
         services = {
           upower.enable = true;
+        };
+
+        hardware.nvidia.prime = {
+          amdgpuBusId = "PCI:101:0:0";
+          nvidiaBusId = "PCI:100:0:0";
         };
 
         system.stateVersion = "26.05";
