@@ -4,12 +4,14 @@ let
   features = [
     "appimage"
     "audio"
+    "chatgpt"
     "claude-code"
     "codex"
     "development"
     "flatpak"
     "gaming"
-    "gpu-amd"
+    "gpu-nvidia"
+    "gpu-unlock"
     "gui"
     "keyd-dvorak"
     "mounts"
@@ -26,6 +28,7 @@ let
     "vm-curator"
     "vscode"
     "waydroid"
+    "waydroid-nvidia"
     "wifi"
     "wine"
     "wireguard-nona"
@@ -71,20 +74,21 @@ in
     nixos =
       { pkgs, ... }:
       let
-        kernel = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
-        # kernel = pkgs.linuxPackages_latest;
+        # kernel = pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
+        kernel = pkgs.linuxPackages_latest;
       in
       {
         imports = [
           ./_hardware-configuration.nix
-          ./_audio.nix
+          # ./_audio.nix
         ];
 
         boot.kernelPackages = kernel;
+
         boot.extraModprobeConfig = ''
-          options rtw89_pci disable_aspm_l1=Y disable_aspm_l1ss=Y disable_clkreq=Y
-          options rtw89_core disable_ps_mode=Y
+          options mt7925e disable_aspm=Y
         '';
+
         host = {
           keymap = "dvorak";
           primaryMonitor = primaryMonitor;
@@ -93,13 +97,14 @@ in
         hardware = {
           xone.enable = true;
           xpad-noone.enable = false;
+          nvidia-container-toolkit.enable = true;
         };
 
         services = {
           upower.enable = true;
         };
 
-        system.stateVersion = "25.11";
+        system.stateVersion = "26.05";
       };
   };
 }

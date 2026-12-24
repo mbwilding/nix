@@ -72,7 +72,6 @@ in
 
     nixos =
       {
-        lib,
         pkgs,
         ...
       }:
