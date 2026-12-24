@@ -11,6 +11,7 @@ let
     "gpu-nvidia"
     "gpu-unlock"
     "gui"
+    "keyhoarder"
     # "llama-cpp"
     "mounts"
     "mpv"

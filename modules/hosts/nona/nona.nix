@@ -16,6 +16,7 @@ let
     "gpu-unlock"
     "gui"
     "keyd-dvorak"
+    "keyhoarder"
     "mounts"
     "mpv"
     "obs"
