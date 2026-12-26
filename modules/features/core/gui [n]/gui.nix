@@ -24,7 +24,7 @@
       home = {
         packages = with pkgs; [
           # Packages
-          # prismlauncher # Minecraft
+          prismlauncher # Minecraft
           _1password-gui
           bolt-launcher
           cameractrls-gtk4
