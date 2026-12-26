@@ -26,6 +26,7 @@
           # Packages
           prismlauncher # Minecraft
           _1password-gui
+          blender
           bolt-launcher
           cameractrls-gtk4
           imhex
