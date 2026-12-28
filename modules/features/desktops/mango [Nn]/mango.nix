@@ -200,6 +200,8 @@
             "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1"
           ];
 
+          layer_rule = [ "layer_name:^keyhoarder-overlay$,no_animation:1" ];
+
           window_rule = [
             # DaVinci Resolve
             "is_floating:1,app_id:^(resolve)$"
