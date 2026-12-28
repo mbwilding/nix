@@ -211,7 +211,7 @@
           bind = [
             (spawn "b" "google-chrome")
             (spawn "c" "${terminal} -e btop")
-            (spawn "d" "vesktop")
+            (spawn "d" "discord")
             (spawn "e" "thunar")
             (spawn "y" "${terminal} -e yazi")
             (spawn "m" "teams-for-linux")

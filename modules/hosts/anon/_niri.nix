@@ -59,7 +59,7 @@
       { matches = [{ app-id = "^(UnrealEditor)$"; }]; open-floating = true; }
       { matches = [{ app-id = "teams-for-linux"; }]; open-on-workspace = "social"; }
       { matches = [{ app-id = "Spotify"; }]; open-on-workspace = "social"; }
-      { matches = [{ app-id = "vesktop"; }]; open-on-workspace = "social"; }
+      { matches = [{ app-id = "discord"; }]; open-on-workspace = "social"; }
       { matches = [{ app-id = "^(steam)$"; }]; open-on-workspace = "1"; open-floating = true; }
       { matches = [{ app-id = "^(lutris)$"; }]; open-on-workspace = "1"; open-floating = true; }
       { matches = [{ app-id = "^(battle.net|battlenet)$"; }]; open-on-workspace = "1"; open-floating = true; }

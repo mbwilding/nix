@@ -46,7 +46,7 @@ in
       window_rule = lib.mkAfter [
         "${social},app_id:teams-for-linux"
         "${social},app_id:[Ss]potify"
-        "${social},app_id:vesktop"
+        "${social},app_id:discord"
         "${game},app_id:^(UnrealEditor)$"
         "${game},app_id:^(steam_app.*)$"
         "${game},app_id:^(lutris)$"

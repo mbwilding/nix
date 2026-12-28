@@ -162,7 +162,7 @@
             "-e"
             "btop"
           ];
-          "${mod}+D".action.spawn = [ "vesktop" ];
+          "${mod}+D".action.spawn = [ "discord" ];
           "${mod}+E".action.spawn = [
             "thunar"
           ];

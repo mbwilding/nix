@@ -424,7 +424,7 @@
             {
               _args = [
                 (lua "mod .. \" + d\"")
-                (lua ''hl.dsp.exec_cmd("vesktop")'')
+                (lua ''hl.dsp.exec_cmd("discord")'')
               ];
             }
             {

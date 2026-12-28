@@ -119,7 +119,7 @@ in
         }
         {
           match = {
-            class = "vesktop";
+            class = "discord";
           };
           workspace = "name:social";
         }

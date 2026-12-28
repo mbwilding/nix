@@ -218,7 +218,7 @@
                   "applications:org.kde.dolphin.desktop"
                   "applications:google-chrome.desktop"
                   "applications:com.mitchellh.ghostty.desktop"
-                  "applications:vesktop.desktop"
+                  "applications:discord.desktop"
                   "applications:steam.desktop"
                   "applications:teams-for-linux.desktop"
                 ];
