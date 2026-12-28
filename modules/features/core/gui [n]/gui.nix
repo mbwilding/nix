@@ -4,7 +4,6 @@
   flake.modules.homeManager.gui = {
     imports = with inputs.self.modules.homeManager; [
       chrome
-      discord
       jetbrains
       kitty
       obs
@@ -24,11 +23,11 @@
       home = {
         packages = with pkgs; [
           # Packages
-          prismlauncher # Minecraft
           _1password-gui
           blender
           bolt-launcher
           cameractrls-gtk4
+          discord
           imhex
           imv
           kdePackages.ark
@@ -36,6 +35,7 @@
           nur.repos.souheab.claude-desktop
           pavucontrol
           postman
+          prismlauncher # Minecraft
           qbittorrent
           spotify
           tigervnc
