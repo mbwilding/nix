@@ -5,13 +5,13 @@ let
     pkgs:
     pkgs.rustPlatform.buildRustPackage rec {
       pname = "keyhoarder";
-      version = "0.1.66";
+      version = "0.1.67";
 
       src = pkgs.fetchFromGitHub {
         owner = "mbwilding";
         repo = "KeyHoarder";
-        rev = "098ffba5691ce947498116418597cc018d9576cb";
-        hash = "sha256-1ryfNgc+VPBr1QIWJJVImtcqA15k9o2zFq4Calque/U=";
+        rev = "4a4da4c238082f750704f1bdc97259f6eca351eb";
+        hash = "sha256-Dnpy9hCPDrWsXMo8/I6Y457zIxY0jz9aQBm7gk4VbGs=";
       };
       cargoLock = {
         lockFile = "${src}/Cargo.lock";
