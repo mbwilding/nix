@@ -57,6 +57,11 @@
               "$dotnet_cmd" tool install --global Microsoft.PowerApps.CLI.Tool
             fi
 
+            # aspire
+            if ! "$dotnet_cmd" tool list --global | grep -qi "^aspire.cli"; then
+              "$dotnet_cmd" tool install --global Aspire.Cli
+            fi
+
             # dotnet profiling tools
             if ! "$dotnet_cmd" tool list --global | grep -qi "^dotnet-counters"; then
               "$dotnet_cmd" tool install --global dotnet-counters
