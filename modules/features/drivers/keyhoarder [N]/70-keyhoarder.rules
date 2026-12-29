@@ -11,6 +11,10 @@ SUBSYSTEM=="usb|tty|hidraw", SUBSYSTEMS=="usb", ATTRS{idVendor}=="16c0", ATTRS{i
 # Corne Mini with ZMK
 SUBSYSTEM=="hidraw|tty", KERNEL=="hidraw*|ttyACM*", ATTRS{idVendor}=="1d50", ATTRS{idProduct}=="615e", ATTRS{product}==i"Corne*Mini*", TAG+="uaccess"
 
+# Corne Mini with KeyHoarder, configuration interface only
+SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", ENV{ID_USB_INTERFACE_NUM}=="", IMPORT{builtin}="usb_id"
+SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="0009", ATTRS{manufacturer}=="KeyHoarder", ATTRS{product}=="Corne Mini Choc USB", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
+
 # Defy Bluetooth configuration shares the typing interface
 SUBSYSTEM=="hidraw", IMPORT{parent}="HID_*"
 SUBSYSTEM=="hidraw", ENV{HID_ID}=="0005:00000000:00000000", ENV{HID_NAME}=="Dygma Defy [1-5]", TAG+="uaccess"
