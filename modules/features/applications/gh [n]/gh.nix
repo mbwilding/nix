@@ -82,7 +82,7 @@
             pager = "delta";
             spinner = "enabled";
             prompt = "enabled";
-            prefer_editor_prompt = "enabled";
+            prefer_editor_prompt = "disabled";
           };
         };
       };
