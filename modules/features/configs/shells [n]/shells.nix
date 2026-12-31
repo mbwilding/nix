@@ -34,7 +34,7 @@
           nix-boot = "sudo nixos-rebuild boot --flake /etc/nixos";
           nix-build = "nixos-rebuild build --no-link --flake /etc/nixos";
           nix-build-link = "sudo nixos-rebuild build --flake /etc/nixos";
-          nix-clean = "sudo nix-collect-garbage -d";
+          nix-clean = "nix-collect-garbage -d; sudo nix-collect-garbage -d";
           nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos";
           nix-secrets = "/etc/nixos/scripts/secrets.sh";
           nix-update = "nix flake update --flake /etc/nixos";
