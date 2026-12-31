@@ -21,6 +21,7 @@
 
       boot = {
         kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+        tmp.cleanOnBoot = true;
         loader = {
           systemd-boot.enable = true;
           efi.canTouchEfiVariables = true;
