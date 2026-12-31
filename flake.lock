@@ -959,11 +959,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795297709,
-        "narHash": "sha256-31N0e5JBctdRbVs0F8U9Nt8re9vKCWJ45QENahj7IB4=",
+        "lastModified": 1798700248,
+        "narHash": "sha256-5+/rbxIqoIU6jEzdE/+p9HEuGqgnqjCf4yzfyCSIp7M=",
         "owner": "mbwilding",
         "repo": "steam-achievement-manager",
-        "rev": "2849be0f044bd08ac28e8baf28fc5dcef5c25e34",
+        "rev": "b980a5a26728c978e8495fb36c78410e928667b0",
         "type": "github"
       },
       "original": {
