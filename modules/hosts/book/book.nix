@@ -19,7 +19,6 @@ let
     "swap"
     "system-default"
     "user-mbwilding"
-    "vm-curator"
     "waydroid"
     "wifi"
     "wine"

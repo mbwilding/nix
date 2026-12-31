@@ -34,7 +34,9 @@
       environment.systemPackages = with pkgs; [
         dnsmasq
         passt
+        qemu
         virt-viewer
+        vm-curator
       ];
 
       networking.firewall.trustedInterfaces = [ "virbr0" ];

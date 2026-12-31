@@ -26,7 +26,6 @@ let
     "system-default"
     "ucodenix"
     "user-mbwilding"
-    "vm-curator"
     "vscode"
     "waydroid"
     "waydroid-nvidia"
