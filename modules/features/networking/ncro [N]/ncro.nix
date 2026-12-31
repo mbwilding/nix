@@ -38,6 +38,16 @@
               url = "https://nix-community.cachix.org";
               public_key = "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=";
             }
+            {
+              url = "https://niri.cachix.org";
+              priority = 20;
+              public_key = "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964=";
+            }
+            {
+              url = "https://hyprland.cachix.org";
+              priority = 20;
+              public_key = "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=";
+            }
           ];
           fallback_cache.enabled = true;
         };
