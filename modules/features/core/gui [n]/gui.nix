@@ -32,7 +32,7 @@
           imv
           kdePackages.ark
           keymapp
-          nur.repos.souheab.claude-desktop
+          (callPackage ./_claude-desktop.nix { })
           pavucontrol
           postman
           prismlauncher # Minecraft
