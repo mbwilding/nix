@@ -33,6 +33,8 @@
 
       environment.systemPackages = with pkgs; [
         dnsmasq
+        passt
+        virt-viewer
       ];
 
       networking.firewall.trustedInterfaces = [ "virbr0" ];
