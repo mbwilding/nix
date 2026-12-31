@@ -8,7 +8,10 @@
 - New files must be `git add`ed before flake evaluation can see them.
 - `modules/nix/flake-parts/lib.nix` defines the helpers in `inputs.self.lib`: `mkNixOS`, `mkHomeManager`, `mkFeatures`, `symlinkDir`, `extraPkgs` and `secrets`.
 - `modules/nix/flake-parts/hosts.nix` defines the `hosts` option (see below).
-- `modules/nix/_secrets.nix` holds secrets. Some modules read absolute paths such as `/.secrets/work-id`, so evaluation needs `--impure`.
+- Secrets are split in two. Credentials (tokens, keys, passwords) use [opnix](https://github.com/brizzbuzz/opnix): the `opnix` feature (`modules/features/system/opnix [Nn]`) declares each `op://Vault/Item/field` reference, and files are rendered at activation into `/var/lib/opnix/secrets` (NixOS) or `$HOME` (Home Manager), never the Nix store. Use `config.programs.onepassword-secrets.placeholder.<name>` in `templates` and `secretPaths.<name>` for file paths. New credentials go in that table.
+- Identifiers that Nix needs at eval time (work name, SSIDs, public keys, structural `aws`/`databases`/`packages` JSON) come from `modules/nix/_secrets.nix`, a function of the `secrets` flake input (`path:/home/mbwilding/.local/share/nix-secrets`, `flake = false`) that reads `identity.json`. Evaluation is pure. `scripts/secrets.sh` builds `identity.json` straight from 1Password (no `~/.secrets`) and runs `nix flake update secrets`; add new eval-time values to its `fields` or `json_fields`. A stale lock gives a narHash mismatch.
+- First run on a machine: `scripts/install.sh <host>` saves the token to `/etc/opnix-token` (or use `sudo opnix token set`); opnix fixes its ownership on first activation. Refresh credentials with `sudo systemctl restart opnix-secrets` (NixOS) or `home-manager switch` (user files).
+- The AWS personal keys (`AWS/personal id`, `AWS/personal secret`) and the lazysql password (`Databases/devl password`) are separate 1Password fields so opnix can render them; the script strips them from the JSON it stages.
 
 ## Features
 

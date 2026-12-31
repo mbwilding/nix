@@ -1,12 +1,11 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.opencode =
+    { ... }:
     {
-      secrets,
-      ...
-    }:
-    {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       programs = {
         opencode = {
           enable = true;
@@ -53,7 +52,7 @@
                 type = "remote";
                 url = "https://api.githubcopilot.com/mcp";
                 headers = {
-                  Authorization = "Bearer ${secrets.githubPersonalToken}";
+                  Authorization = "Bearer {env:GH_MCP_PERSONAL_TOKEN}";
                 };
               };
               github-work = {
@@ -61,7 +60,7 @@
                 type = "remote";
                 url = "https://api.githubcopilot.com/mcp";
                 headers = {
-                  Authorization = "Bearer ${secrets.githubWorkToken}";
+                  Authorization = "Bearer {env:GH_MCP_WORK_TOKEN}";
                 };
               };
               lucid = {

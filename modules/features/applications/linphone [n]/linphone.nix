@@ -1,8 +1,8 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.linphone =
-    { secrets, pkgs, lib, ... }:
+    { config, secrets, pkgs, lib, ... }:
 
     let
       linphonerc = lib.generators.toINI { } {
@@ -16,7 +16,7 @@
 
         "auth_info_0" = {
           username = secrets.voipUsername;
-          passwd = secrets.voipPassword;
+          passwd = "@VOIP_PASSWORD@";
           domain = "sip1.superloop.com";
           realm = "sip1.superloop.com";
           algorithm = "MD5";
@@ -83,9 +83,11 @@
       };
     in
     {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       home.packages = [ pkgs.linphone ];
 
-      home.activation.linphonerc = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      home.activation.linphonerc = lib.hm.dag.entryAfter [ "writeBoundary" "retrieveOpnixSecrets" ] ''
         config_dir="$HOME/.config/linphone"
         config_file="$config_dir/linphonerc"
         template=${pkgs.writeText "linphonerc" linphonerc}
@@ -99,6 +101,8 @@
         $DRY_RUN_CMD mkdir -p "$config_dir"
         $DRY_RUN_CMD cp "$template" "$config_file"
         $DRY_RUN_CMD chmod 600 "$config_file"
+
+        $DRY_RUN_CMD ${pkgs.gnused}/bin/sed -i "s|@VOIP_PASSWORD@|$(cat ${config.programs.onepassword-secrets.secretPaths.voipPassword})|" "$config_file"
 
         if [ -n "$uuid" ]; then
           $DRY_RUN_CMD ${pkgs.gnused}/bin/sed -i "s/^uuid=.*/uuid=$uuid/" "$config_file"

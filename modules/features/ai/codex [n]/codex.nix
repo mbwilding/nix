@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.codex =
@@ -7,6 +7,8 @@
       ...
     }:
     {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       programs.codex = {
         enable = true;
         mutableSettings = true;
@@ -28,11 +30,11 @@
             };
             github-personal = {
               url = "https://api.githubcopilot.com/mcp";
-              http_headers.Authorization = "Bearer ${secrets.githubPersonalToken}";
+              bearer_token_env_var = "GH_MCP_PERSONAL_TOKEN";
             };
             github-work = {
               url = "https://api.githubcopilot.com/mcp";
-              http_headers.Authorization = "Bearer ${secrets.githubWorkToken}";
+              bearer_token_env_var = "GH_MCP_WORK_TOKEN";
             };
           };
         };

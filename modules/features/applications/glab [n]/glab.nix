@@ -1,22 +1,24 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.glab =
     {
+      config,
       pkgs,
       secrets,
       ...
     }:
 
     let
+      paths = config.programs.onepassword-secrets.secretPaths;
       wrapper = pkgs.writeShellScript "glab" ''
         glab=${pkgs.glab}/bin/glab
         if [ -z "''${GITLAB_TOKEN:-}" ]; then
-          file=gitlab-personal
+          file=${paths.gitlabPersonal}
           if git remote get-url origin 2>/dev/null | grep -qiF ${secrets.workName}; then
-            file=gitlab-work
+            file=${paths.gitlabWork}
           fi
-          GITLAB_TOKEN=$(cat "$HOME/.secrets/$file" 2>/dev/null) && export GITLAB_TOKEN
+          GITLAB_TOKEN=$(cat "$file" 2>/dev/null) && export GITLAB_TOKEN
         fi
         exec "$glab" "$@"
       '';
@@ -32,6 +34,8 @@
       };
     in
     {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       home.packages = [ package ];
     };
 }

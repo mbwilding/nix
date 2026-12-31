@@ -1,8 +1,9 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.gh =
     {
+      config,
       pkgs,
       secrets,
       ...
@@ -11,16 +12,17 @@
     let
       personalUser = "mbwilding";
       workUser = secrets.githubWorkUsername;
+      paths = config.programs.onepassword-secrets.secretPaths;
 
       wrapper = pkgs.writeShellScript "gh" ''
         gh=${pkgs.gh}/bin/gh
 
         use_token() {
-          user=${personalUser}
+          file=${paths.githubPersonal}
           if printf '%s' "$1" | grep -qiF ${secrets.workName}; then
-            user=${workUser}
+            file=${paths.githubWork}
           fi
-          GH_TOKEN=$("$gh" auth token --user "$user" 2>/dev/null) && export GH_TOKEN
+          GH_TOKEN=$(cat "$file" 2>/dev/null) && export GH_TOKEN
         }
 
         if [ -n "''${GH_TOKEN:-}" ]; then
@@ -53,6 +55,8 @@
       };
     in
     {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       programs = {
         git.settings.credential."https://github.com".useHttpPath = true;
 
@@ -62,10 +66,6 @@
           hosts = {
             "github.com" = {
               user = personalUser;
-              users = {
-                ${personalUser}.oauth_token = secrets.githubPersonalToken;
-                ${workUser}.oauth_token = secrets.githubWorkToken;
-              };
             };
           };
           settings = {

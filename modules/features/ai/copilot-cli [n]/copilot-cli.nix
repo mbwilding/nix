@@ -1,12 +1,11 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.copilot-cli =
+    { ... }:
     {
-      secrets,
-      ...
-    }:
-    {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       programs = {
         github-copilot-cli = {
           enable = true;
@@ -22,14 +21,14 @@
               type = "http";
               url = "https://api.githubcopilot.com/mcp";
               headers = {
-                Authorization = "Bearer ${secrets.githubPersonalToken}";
+                Authorization = "Bearer \${GH_MCP_PERSONAL_TOKEN}";
               };
             };
             github-work = {
               type = "http";
               url = "https://api.githubcopilot.com/mcp";
               headers = {
-                Authorization = "Bearer ${secrets.githubWorkToken}";
+                Authorization = "Bearer \${GH_MCP_WORK_TOKEN}";
               };
             };
           };

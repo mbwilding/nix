@@ -16,9 +16,9 @@ wsl -d NixOS
 # nix shell --extra-experimental-features "nix-command flakes" nixpkgs#git nixpkgs#neovim
 # git clone https://github.com/mbwilding/nix
 # cd nix
-# sudo nixos-rebuild boot --impure --flake .#wsl
+# sudo nixos-rebuild boot --flake .#wsl
 # wsl -t NixOS
 # wsl -d NixOS --user root exit
 # wsl -t NixOS
 # wsl -d NixOS
-# sudo nixos-rebuild switch --impure --flake .#wsl
+# sudo nixos-rebuild switch --flake .#wsl

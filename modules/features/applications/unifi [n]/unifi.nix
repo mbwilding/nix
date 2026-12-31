@@ -6,7 +6,6 @@
       config,
       lib,
       pkgs,
-      secrets,
       ...
     }:
     let
@@ -19,6 +18,17 @@
         '';
     in
     {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
+      programs.onepassword-secrets.templates.unifi = {
+        path = ".config/unifi/config.toml";
+        content = ''
+          host = "https://unifi"
+          api_key = "${config.programs.onepassword-secrets.placeholder.unifi}"
+          accept_invalid_certs = true
+        '';
+      };
+
       home = {
         packages = [
           unifi
@@ -27,15 +37,6 @@
           completion "fish" "share/fish/vendor_completions.d" "unifi.fish"
         )
         ++ lib.optional config.programs.zsh.enable (completion "zsh" "share/zsh/site-functions" "_unifi");
-
-        file.".config/unifi/config.toml" = {
-          force = true;
-          source = (pkgs.formats.toml { }).generate "unifi-config.toml" {
-            host = "https://unifi";
-            api_key = secrets.unifiKey;
-            accept_invalid_certs = true;
-          };
-        };
       };
     };
 }

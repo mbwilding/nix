@@ -31,18 +31,19 @@
           zi = "cdi";
 
           # Nix
-          nix-boot = "sudo nixos-rebuild boot --impure --flake /etc/nixos";
-          nix-build = "nixos-rebuild build --no-link --impure --flake /etc/nixos";
-          nix-build-link = "sudo nixos-rebuild build --impure --flake /etc/nixos";
+          nix-boot = "sudo nixos-rebuild boot --flake /etc/nixos";
+          nix-build = "nixos-rebuild build --no-link --flake /etc/nixos";
+          nix-build-link = "sudo nixos-rebuild build --flake /etc/nixos";
           nix-clean = "sudo nix-collect-garbage -d";
-          nix-switch = "sudo nixos-rebuild switch --impure --flake /etc/nixos";
+          nix-switch = "sudo nixos-rebuild switch --flake /etc/nixos";
+          nix-secrets = "/etc/nixos/scripts/secrets.sh";
           nix-update = "nix flake update --flake /etc/nixos";
 
           # Home Manager
-          hm-build = "home-manager build --no-out-link -b backup --impure --flake /etc/nixos#(hostname)";
-          hm-build-link = "home-manager build -b backup --impure --flake /etc/nixos#(hostname)";
+          hm-build = "home-manager build --no-out-link -b backup --flake /etc/nixos#(hostname)";
+          hm-build-link = "home-manager build -b backup --flake /etc/nixos#(hostname)";
           hm-clean = "home-manager expire-generations -days";
-          hm-switch = "home-manager switch -b backup --impure --flake /etc/nixos#(hostname)";
+          hm-switch = "home-manager switch -b backup --flake /etc/nixos#(hostname)";
 
           # Power
           power-s = "powerprofilesctl set power-saver";

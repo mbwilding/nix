@@ -1,14 +1,18 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.nixos.wireguard-nona =
-    { pkgs, secrets, ... }:
+    { config, pkgs, secrets, ... }:
     {
+      imports = [ inputs.self.modules.nixos.opnix ];
+
+      services.onepassword-secrets.secrets.wireguardPrivateKey.services.wg-quick-Home.restart = false;
+
       networking.wg-quick.interfaces.Home = {
         autostart = false;
         address = [ "192.168.20.2/32" ];
         dns = [ "192.168.20.1" ];
-        privateKey = secrets.wireguardPrivateKey;
+        privateKeyFile = config.services.onepassword-secrets.secretPaths.wireguardPrivateKey;
         peers = [
           {
             publicKey = secrets.wireguardPublicKey;

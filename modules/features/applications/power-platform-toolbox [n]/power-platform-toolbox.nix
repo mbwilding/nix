@@ -2,13 +2,13 @@
 {
   flake.modules.homeManager.power-platform-toolbox =
     {
+      config,
       lib,
       pkgs,
-      secrets,
       ...
     }:
     let
-      connectionsFile = pkgs.writeText "connections.json" (builtins.toJSON secrets.dynamicsCredentials);
+      connectionsFile = config.programs.onepassword-secrets.secretPaths.dynamicsCredentials;
       userSettingsFile = pkgs.writeText "user-settings.json" (
         builtins.toJSON {
           autoUpdate = false;
@@ -48,11 +48,13 @@
       configDir = "$HOME/.config/powerplatform-toolbox";
     in
     {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       home.packages = [
         inputs.power-platform-toolbox.packages.${pkgs.stdenv.hostPlatform.system}.default
       ];
 
-      home.activation.powerPlatformToolbox = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      home.activation.powerPlatformToolbox = lib.hm.dag.entryAfter [ "writeBoundary" "retrieveOpnixSecrets" ] ''
         $DRY_RUN_CMD mkdir -p "${configDir}"
 
         if [ ! -f "${configDir}/connections.json" ]; then

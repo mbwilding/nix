@@ -5,17 +5,16 @@
 }:
 let
   user = "mbwilding";
-  secrets = import ../_secrets.nix;
+  secrets = import ../_secrets.nix inputs.secrets;
   systems = [
     "x86_64-linux"
     "aarch64-linux"
   ];
 
   sharedNixSettings = {
-    max-jobs = 1; # "auto"
+    # max-jobs = 1;
     # cores = 2;
     nix-path = [ "nixpkgs=${inputs.nixpkgs}" ];
-    access-tokens = [ "github.com=${secrets.githubPersonalToken}" ];
     trusted-users = [ user ];
   };
 

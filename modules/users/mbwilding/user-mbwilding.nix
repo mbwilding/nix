@@ -12,6 +12,8 @@ in
       ...
     }:
     {
+      imports = [ inputs.self.modules.nixos.opnix ];
+
       custom.managedUsers = [ user ];
 
       users = {
@@ -45,21 +47,21 @@ in
     };
 
   flake.modules.homeManager.${user} =
-    { secrets, ... }:
+    { ... }:
     let
       mcpServers = {
         github-personal = {
           type = "http";
           url = "https://api.githubcopilot.com/mcp";
           headers = {
-            Authorization = "Bearer ${secrets.githubPersonalToken}";
+            Authorization = "Bearer \${GH_MCP_PERSONAL_TOKEN}";
           };
         };
         github-work = {
           type = "http";
           url = "https://api.githubcopilot.com/mcp";
           headers = {
-            Authorization = "Bearer ${secrets.githubWorkToken}";
+            Authorization = "Bearer \${GH_MCP_WORK_TOKEN}";
           };
         };
         atlassian = {
@@ -78,6 +80,7 @@ in
     in
     {
       imports = [
+        inputs.self.modules.homeManager.opnix
         inputs.self.modules.homeManager.cli
         inputs.self.modules.homeManager.copilot-cli
         inputs.self.modules.homeManager.power-platform-toolbox
@@ -113,15 +116,7 @@ in
         };
 
         sessionVariables = {
-          ANTHROPIC_API_KEY = secrets.anthropicKey;
-          ATLASSIAN_API_TOKEN = secrets.atlassianKey;
-          CARGO_REGISTRY_TOKEN = secrets.cargoToken;
-          DEEPSEEK_API_KEY = secrets.deepSeekKey;
-          ELEVENLABS_API_KEY = secrets.elevenLabsKey;
-          OPENAI_API_KEY = secrets.openAiKey;
           PULUMI_CONFIG_PASSPHRASE = "";
-          STEAM_API_KEY = secrets.steamToken;
-          WEATHER_API_TOKEN = secrets.weatherKey;
         };
 
         stateVersion = "25.11";

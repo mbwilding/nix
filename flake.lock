@@ -206,6 +206,24 @@
         "type": "github"
       }
     },
+    "flake-utils_2": {
+      "inputs": {
+        "systems": "systems_2"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "fonts": {
       "inputs": {
         "nixpkgs": [
@@ -806,6 +824,27 @@
         "type": "github"
       }
     },
+    "opnix": {
+      "inputs": {
+        "flake-utils": "flake-utils_2",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798217973,
+        "narHash": "sha256-7bpjTwwtJDmZMs7gr2/OsQU/O5/B/v+Z1M0cPP2Wl0k=",
+        "owner": "brizzbuzz",
+        "repo": "opnix",
+        "rev": "6638fb34c9b6362c569a9e8be5c60a85dc0746ad",
+        "type": "github"
+      },
+      "original": {
+        "owner": "brizzbuzz",
+        "repo": "opnix",
+        "type": "github"
+      }
+    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -920,8 +959,10 @@
         "noctalia": "noctalia",
         "nur": "nur",
         "open-ecc": "open-ecc",
+        "opnix": "opnix",
         "plasma-manager": "plasma-manager",
         "power-platform-toolbox": "power-platform-toolbox",
+        "secrets": "secrets",
         "steam-achievement-manager": "steam-achievement-manager",
         "ucodenix": "ucodenix",
         "unifi-cli": "unifi-cli",
@@ -973,6 +1014,19 @@
         "type": "github"
       }
     },
+    "secrets": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798729944,
+        "narHash": "sha256-niSIMLLw0jD6b1M0NDluoC9EDyeSTIwIH5xCloWTECI=",
+        "path": "/home/mbwilding/.local/share/nix-secrets",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/mbwilding/.local/share/nix-secrets",
+        "type": "path"
+      }
+    },
     "steam-achievement-manager": {
       "inputs": {
         "nixpkgs": [
@@ -1005,6 +1059,21 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default-linux",
+        "type": "github"
+      }
+    },
+    "systems_2": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
         "type": "github"
       }
     },

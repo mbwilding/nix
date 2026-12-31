@@ -1,9 +1,22 @@
-{ secrets, ... }:
+{ config, secrets, ... }:
 
+let
+  ph = config.programs.onepassword-secrets.placeholder;
+in
 {
-  home = {
-    file = {
-      ".nuget/NuGet/NuGet.Config".text = ''
+  home.file.".cargo/config.toml".text = ''
+    [registries.${secrets.workName}]
+    index = "sparse+https://crates.internal.${secrets.workName}.delivery/api/v1/crates/"
+    credential-provider = ["cargo:token"]
+
+    [registry]
+    default = "${secrets.workName}"
+  '';
+
+  programs.onepassword-secrets.templates = {
+    nuget = {
+      path = ".nuget/NuGet/NuGet.Config";
+      content = ''
         <?xml version="1.0" encoding="utf-8"?>
         <configuration>
           <packageSources>
@@ -14,46 +27,49 @@
           <packageSourceCredentials>
             <github>
               <add key="Username" value="${secrets.githubWorkUsername}" />
-              <add key="ClearTextPassword" value="${secrets.githubWorkToken}" />
+              <add key="ClearTextPassword" value="${ph.githubWork}" />
             </github>
             <artifactory>
               <add key="Username" value="${secrets.workId}" />
-              <add key="ClearTextPassword" value="${secrets.artifactory}" />
+              <add key="ClearTextPassword" value="${ph.artifactory}" />
             </artifactory>
           </packageSourceCredentials>
         </configuration>
       '';
+    };
 
-      ".config/.bunfig.toml".text = ''
+    bunfig = {
+      path = ".config/.bunfig.toml";
+      content = ''
         [install.scopes."@${secrets.workName}"]
         url = "https://npm.pkg.github.com"
-        token = "${secrets.githubWorkToken}"
+        token = "${ph.githubWork}"
       '';
+    };
 
-      ".config/.npmrc".text = ''
+    npmrc = {
+      path = ".config/.npmrc";
+      content = ''
         @${secrets.workName}:registry=https://npm.pkg.github.com
-        //npm.pkg.github.com/:_authToken=${secrets.githubWorkToken}
+        //npm.pkg.github.com/:_authToken=${ph.githubWork}
       '';
+    };
 
-      ".yarnrc.yml".text = ''
+    yarnrc = {
+      path = ".yarnrc.yml";
+      content = ''
         npmScopes:
           "${secrets.workName}":
             npmRegistryServer: "https://npm.pkg.github.com"
-            npmAuthToken: "${secrets.githubWorkToken}"
+            npmAuthToken: "${ph.githubWork}"
       '';
+    };
 
-      ".cargo/config.toml".text = ''
+    cargoCredentials = {
+      path = ".cargo/credentials.toml";
+      content = ''
         [registries.${secrets.workName}]
-        index = "sparse+https://crates.internal.${secrets.workName}.delivery/api/v1/crates/"
-        credential-provider = ["cargo:token"]
-
-        [registry]
-        default = "${secrets.workName}"
-      '';
-
-      ".cargo/credentials.toml".text = ''
-        [registries.${secrets.workName}]
-        token = "${secrets.cratesWorkToken}"
+        token = "${ph.cratesWork}"
       '';
     };
   };

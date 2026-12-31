@@ -1,9 +1,15 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.nixos.wifi =
-    { secrets, ... }:
+    { config, secrets, ... }:
     {
+      imports = [ inputs.self.modules.nixos.opnix ];
+
+      networking.networkmanager.ensureProfiles.environmentFiles = [
+        config.services.onepassword-secrets.templatePaths.wifiEnv
+      ];
+
       networking.networkmanager.ensureProfiles.profiles = {
         home = {
           connection = {
@@ -20,7 +26,7 @@
           };
           wifi-security = {
             key-mgmt = "sae";
-            psk = secrets.wifiHomePassword;
+            psk = "$WIFI_HOME_PSK";
           };
           ipv4.method = "auto";
           ipv6 = {
@@ -40,7 +46,7 @@
           wifi-security = {
             auth-alg = "open";
             key-mgmt = "wpa-psk";
-            psk = secrets.wifiParentsPassword;
+            psk = "$WIFI_PARENTS_PSK";
           };
           ipv4.method = "auto";
           ipv6 = {

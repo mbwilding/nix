@@ -1,8 +1,9 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   flake.modules.homeManager.claude-code =
     {
+      config,
       pkgs,
       secrets,
       pkgsMaster,
@@ -10,11 +11,12 @@
     }:
 
     let
+      paths = config.programs.onepassword-secrets.secretPaths;
       wrapper = pkgs.writeShellScript "claude" ''
         claude=${pkgsMaster.claude-code}/bin/claude
         if [ -z "''${CLAUDE_CODE_OAUTH_TOKEN:-}" ] \
           && git remote get-url origin 2>/dev/null | grep -qiF ${secrets.workName}; then
-          token=$(cat "$HOME/.secrets/claude-work" 2>/dev/null) || token=
+          token=$(cat ${paths.claudeWork} 2>/dev/null) || token=
           if [ -n "$token" ]; then
             export CLAUDE_CODE_OAUTH_TOKEN=$token
             unset ANTHROPIC_API_KEY
@@ -34,6 +36,8 @@
       };
     in
     {
+      imports = [ inputs.self.modules.homeManager.opnix ];
+
       programs = {
         claude-code = {
           enable = true;
@@ -96,14 +100,14 @@
               type = "http";
               url = "https://api.githubcopilot.com/mcp";
               headers = {
-                Authorization = "Bearer ${secrets.githubPersonalToken}";
+                Authorization = "Bearer \${GH_MCP_PERSONAL_TOKEN}";
               };
             };
             github-work = {
               type = "http";
               url = "https://api.githubcopilot.com/mcp";
               headers = {
-                Authorization = "Bearer ${secrets.githubWorkToken}";
+                Authorization = "Bearer \${GH_MCP_WORK_TOKEN}";
               };
             };
           }

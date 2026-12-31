@@ -1,4 +1,5 @@
 {
+  config,
   secrets,
   ...
 }:
@@ -64,6 +65,15 @@ in
     AWS_REGION = s.region;
   };
 
+  programs.onepassword-secrets.templates.awsCredentials = {
+    path = ".aws/credentials";
+    content = ''
+      [default]
+      aws_access_key_id = ${config.programs.onepassword-secrets.placeholder.awsPersonalId}
+      aws_secret_access_key = ${config.programs.onepassword-secrets.placeholder.awsPersonalSecret}
+    '';
+  };
+
   programs = {
     fish.functions.awsl = ''
       if test -z "$XDG_RUNTIME_DIR"
@@ -77,8 +87,6 @@ in
       enable = true;
       settings = {
         default = {
-          aws_access_key_id = s.personal.id;
-          aws_secret_access_key = s.personal.secret;
           region = s.personal.region;
           inherit output;
         };

@@ -13,6 +13,12 @@ let
   };
 in
 {
+  home.file = {
+    ".ssh/personal.pub".text = secrets.personalPublicKey + "\n";
+    ".ssh/work.pub".text = secrets.workPublicKey + "\n";
+    ".ssh/aur.pub".text = secrets.aurPublicKey + "\n";
+  };
+
   programs = {
     ssh = {
       enable = true;
