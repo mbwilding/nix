@@ -24,7 +24,7 @@
           # https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/os-specific/linux/nvidia-x11/default.nix
           # package = config.boot.kernelPackages.nvidiaPackages.production;
           package =
-            (config.boot.kernelPackages.callPackage "${inputs.nixpkgs-master}/pkgs/os-specific/linux/nvidia-x11"
+            (config.boot.kernelPackages.callPackage "${inputs.nixpkgs-stable}/pkgs/os-specific/linux/nvidia-x11"
               { }
             ).production;
           open = true;

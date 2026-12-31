@@ -48,6 +48,11 @@
               priority = 20;
               public_key = "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc=";
             }
+            {
+              url = "https://ghostty.cachix.org";
+              priority = 20;
+              public_key = "ghostty.cachix.org-1:QB389yTa6gTyneehvqG58y0WnHjQOqgnA+wBnpWWxns=";
+            }
           ];
           fallback_cache.enabled = true;
         };
