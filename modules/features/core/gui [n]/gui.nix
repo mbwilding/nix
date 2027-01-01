@@ -34,7 +34,12 @@
           keymapp
           nur.repos.souheab.claude-desktop
           pavucontrol
-          (plex-desktop.override { extraEnv.QT_QPA_PLATFORM = "wayland"; })
+          (plex-desktop.override {
+            extraEnv = {
+              QT_QPA_PLATFORM = "xcb";
+              LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+            };
+          })
           postman
           prismlauncher # Minecraft
           qbittorrent
