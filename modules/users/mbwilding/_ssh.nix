@@ -41,6 +41,10 @@ in
           User = "root";
         };
 
+        dockge = personal // {
+          User = "root";
+        };
+
         # vps = personal // {
         #   HostName = secrets.vpsIp;
         #   User = "ubuntu";
