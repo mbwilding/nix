@@ -48,7 +48,7 @@ in
         "${social},app_id:[Ss]potify"
         "${social},app_id:discord"
         "${game},app_id:^(UnrealEditor)$"
-        "${game},app_id:^(steam_app.*)$"
+        "${game},app_id:^(steam_app.*|gamescope)$"
         "${game},app_id:^(lutris)$"
         "${game},app_id:^(battle.net|battlenet|Blizzard Battle.net)$"
         "${game},app_id:.*\\.exe$"

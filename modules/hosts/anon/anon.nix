@@ -41,6 +41,13 @@ let
   homeModules = [
     {
       _module.args.primaryMonitor = primaryMonitor;
+      _module.args.gamescopeDisplay = {
+        hdr = true;
+        vrr = true;
+        width = 3840;
+        height = 2160;
+        refresh = 144;
+      };
     }
 
     # ./_hyprland.nix
