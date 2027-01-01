@@ -30,8 +30,6 @@ in
         anon = personal // { };
         nona = personal // { };
         truenas = personal // { };
-        mac = personal // { };
-        win = personal // { };
 
         surface = personal // {
           TCPKeepAlive = "yes";
@@ -88,6 +86,11 @@ in
           IdentitiesOnly = true;
           IdentityFile = [ "~/.ssh/aur" ];
         };
+
+        # Runners
+        mac = personal // { };
+        win = personal // { };
+        lin = personal // { };
       };
     };
   };
