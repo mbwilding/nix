@@ -61,13 +61,16 @@
       ...
     }:
     let
+      gamescope = pkgs.gamescope.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./gamescope-hdr10.patch ];
+      });
       profile = {
         nestedWidth = gamescopeDisplay.width;
         nestedHeight = gamescopeDisplay.height;
         unfocusedRefresh = gamescopeDisplay.refresh;
         fullscreen = true;
         preferVkDevice = null;
-        exposeWayland = true;
+        exposeWayland = false;
         backend = "wayland";
         inverseToneMapping = true;
         realtime = true;
@@ -92,7 +95,7 @@
       };
       command = lib.escapeShellArgs (
         lib.optional profile.gameMode "${pkgs.gamemode}/bin/gamemoderun"
-        ++ [ (lib.getExe pkgs.gamescope) ]
+        ++ [ (lib.getExe gamescope) ]
         ++ args
         ++ profile.extraArgs
       );
@@ -101,25 +104,34 @@
         pkgs.pkgsi686Linux.gamescope-wsi
       ];
       setFlag = name: enabled: if enabled then "export ${name}=1" else "unset ${name}";
-      defaultTool = "GE-Proton-Gamescope";
+      defaultTool = "GE-Proton Gamescope";
       experimental = "${config.home.homeDirectory}/.local/share/Steam/steamapps/common/Proton - Experimental";
       mkTool =
         name: proton:
         let
-          launcher = pkgs.writeShellScript name ''
+          derivationName = lib.replaceStrings [ " " ] [ "-" ] name;
+          launcher = pkgs.writeShellScript derivationName ''
             proton=${lib.escapeShellArg "${proton}/proton"}
-            ${setFlag "PROTON_ENABLE_HDR" profile.hdr}
-            ${setFlag "PROTON_ENABLE_WAYLAND" profile.exposeWayland}
             case "$1" in
-              run|waitforexitandrun)
-                export VK_ADD_IMPLICIT_LAYER_PATH="${wsiPath}''${VK_ADD_IMPLICIT_LAYER_PATH:+:$VK_ADD_IMPLICIT_LAYER_PATH}"
+              waitforexitandrun)
+                ${setFlag "PROTON_ENABLE_HDR" profile.hdr}
+                ${lib.optionalString (profile.hdr && proton == experimental) ''
+                  export DXVK_CONFIG="dxgi.enableHDR = True;''${DXVK_CONFIG:-}"
+                ''}
+                ${setFlag "PROTON_ENABLE_WAYLAND" profile.exposeWayland}
+                unset WAYLANDDRV_PRIMARY_MONITOR
+                if [[ -n "$VK_IMPLICIT_LAYER_PATH" ]]; then
+                  export VK_IMPLICIT_LAYER_PATH="${wsiPath}:$VK_IMPLICIT_LAYER_PATH"
+                else
+                  export VK_ADD_IMPLICIT_LAYER_PATH="${wsiPath}''${VK_ADD_IMPLICIT_LAYER_PATH:+:$VK_ADD_IMPLICIT_LAYER_PATH}"
+                fi
                 exec ${command} -- "$proton" "$@"
                 ;;
               *) exec "$proton" "$@" ;;
             esac
           '';
         in
-        pkgs.runCommand name { } ''
+        pkgs.runCommand derivationName { } ''
           mkdir "$out"
           substitute ${pkgs.proton-ge-bin.steamcompattool}/compatibilitytool.vdf "$out/compatibilitytool.vdf" \
             --replace-fail '"GE-Proton"' '"${name}"'
@@ -138,7 +150,7 @@
           )
           {
             "${defaultTool}" = pkgs.proton-ge-bin.steamcompattool;
-            Proton-Experimental-Gamescope = experimental;
+            "Proton Experimental Gamescope" = experimental;
           };
 
       home.activation.steamDefaultTool = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
