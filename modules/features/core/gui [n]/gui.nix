@@ -34,6 +34,7 @@
           keymapp
           nur.repos.souheab.claude-desktop
           pavucontrol
+          plex-desktop
           postman
           prismlauncher # Minecraft
           qbittorrent
