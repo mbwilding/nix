@@ -34,7 +34,7 @@
           keymapp
           nur.repos.souheab.claude-desktop
           pavucontrol
-          plex-desktop
+          (plex-desktop.override { extraEnv.QT_QPA_PLATFORM = "wayland"; })
           postman
           prismlauncher # Minecraft
           qbittorrent

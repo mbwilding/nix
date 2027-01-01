@@ -127,6 +127,9 @@ in
           };
         };
 
+        # NOTE: Fixes Windows getting it's time adjusted
+        time.hardwareClockInLocalTime = true;
+
         system.stateVersion = "26.05";
       };
   };
