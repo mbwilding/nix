@@ -30,6 +30,7 @@ in
         anon = personal // { };
         nona = personal // { };
         truenas = personal // { };
+        mac = personal // { };
 
         surface = personal // {
           TCPKeepAlive = "yes";
