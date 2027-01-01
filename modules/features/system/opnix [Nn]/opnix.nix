@@ -58,7 +58,7 @@ in
         onepassword-secrets = {
           enable = true;
 
-          secrets = {
+          secrets = lib.mapAttrs (name: secret: { path = ".config/opnix/secrets/${name}"; } // secret) {
             anthropic.reference = ref "Anthropic" "credential";
             awsPersonalId.reference = ref "AWS" "personal id";
             awsPersonalSecret.reference = ref "AWS" "personal secret";
