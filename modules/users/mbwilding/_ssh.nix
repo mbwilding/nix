@@ -31,6 +31,7 @@ in
         nona = personal // { };
         truenas = personal // { };
         mac = personal // { };
+        win = personal // { };
 
         surface = personal // {
           TCPKeepAlive = "yes";
