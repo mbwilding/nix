@@ -37,10 +37,14 @@ in
           ServerAliveInterval = 20;
         };
 
-        vps = personal // {
-          HostName = secrets.vpsIp;
-          User = "ubuntu";
+        proxmox = personal // {
+          User = "root";
         };
+
+        # vps = personal // {
+        #   HostName = secrets.vpsIp;
+        #   User = "ubuntu";
+        # };
 
         # Git
 
