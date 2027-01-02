@@ -106,7 +106,7 @@
         };
 
         cursor = {
-          theme = "Adwaita";
+          theme = "Colloid-dark-cursors";
           size = 24;
         };
 

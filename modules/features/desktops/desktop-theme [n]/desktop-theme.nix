@@ -3,12 +3,18 @@
 {
   flake.modules.homeManager.desktop-theme =
     { pkgs, ... }:
+    let
+      colloid-gtk = pkgs.colloid-gtk-theme.override {
+        colorVariants = [ "dark" ];
+        tweaks = [ "black" ];
+      };
+    in
     {
       home = {
         pointerCursor = {
           enable = true;
-          name = "Adwaita";
-          package = pkgs.adwaita-icon-theme;
+          name = "Colloid-dark-cursors";
+          package = pkgs.colloid-cursors;
           gtk.enable = true;
           x11.enable = true;
         };
@@ -19,16 +25,16 @@
         gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
         gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
         theme = {
-          name = "Adwaita-dark";
-          package = pkgs.gnome-themes-extra;
+          name = "Colloid-Dark";
+          package = colloid-gtk;
         };
         gtk4.theme = {
-          name = "Adwaita-dark";
-          package = pkgs.gnome-themes-extra;
+          name = "Colloid-Dark";
+          package = colloid-gtk;
         };
         iconTheme = {
-          name = "Adwaita";
-          package = pkgs.adwaita-icon-theme;
+          name = "Colloid-Dark";
+          package = pkgs.colloid-icon-theme;
         };
       };
 
@@ -43,7 +49,7 @@
 
       dconf.settings."org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
-        icon-theme = "Adwaita";
+        icon-theme = "Colloid-Dark";
       };
     };
 }
