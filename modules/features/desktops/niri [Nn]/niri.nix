@@ -106,7 +106,7 @@
         };
 
         cursor = {
-          theme = "breeze_cursors";
+          theme = "Adwaita";
           size = 24;
         };
 

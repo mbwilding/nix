@@ -205,7 +205,7 @@
             "CLUTTER_BACKEND,wayland"
             "ELECTRON_OZONE_PLATFORM_HINT,wayland"
             "GDK_BACKEND,wayland,x11,*"
-            "GTK_THEME,Breeze-Dark"
+            "GTK_THEME,Adwaita-dark"
             "QT_AUTO_SCREEN_SCALE_FACTOR,0"
             "QT_QPA_PLATFORM,wayland;xcb"
             "QT_QPA_PLATFORMTHEME,gtk3"
@@ -215,7 +215,7 @@
             "GDK_DPI_SCALE,1"
             "GDK_SCALE,1"
             "XCURSOR_SIZE,24"
-            "XCURSOR_THEME,breeze_cursors"
+            "XCURSOR_THEME,Adwaita"
           ];
 
           exec_once = [

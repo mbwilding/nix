@@ -7,45 +7,41 @@
       home = {
         pointerCursor = {
           enable = true;
-          name = "breeze_cursors";
-          package = pkgs.kdePackages.breeze;
+          name = "Adwaita";
+          package = pkgs.adwaita-icon-theme;
           gtk.enable = true;
           x11.enable = true;
-        };
-
-        file = {
-          ".config/kdeglobals".source = "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors";
         };
       };
 
       gtk = {
         enable = true;
         theme = {
-          name = "Breeze-Dark";
-          package = pkgs.kdePackages.breeze-gtk;
+          name = "Adwaita-dark";
+          package = pkgs.gnome-themes-extra;
         };
         gtk4.theme = {
-          name = "Breeze-Dark";
-          package = pkgs.kdePackages.breeze-gtk;
+          name = "Adwaita-dark";
+          package = pkgs.gnome-themes-extra;
         };
         iconTheme = {
-          name = "breeze-dark";
-          package = pkgs.kdePackages.breeze-icons;
+          name = "Adwaita";
+          package = pkgs.adwaita-icon-theme;
         };
       };
 
       qt = {
         enable = true;
         style = {
-          name = "breeze";
-          package = pkgs.kdePackages.breeze;
+          name = "adwaita-dark";
+          package = pkgs.adwaita-qt;
         };
         platformTheme.name = "gtk3";
       };
 
       dconf.settings."org/gnome/desktop/interface" = {
         color-scheme = "prefer-dark";
-        icon-theme = "breeze-dark";
+        icon-theme = "Adwaita";
       };
     };
 }

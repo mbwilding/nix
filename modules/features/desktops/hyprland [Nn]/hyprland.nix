@@ -264,7 +264,7 @@
             {
               _args = [
                 "GTK_THEME"
-                "Breeze-Dark"
+                "Adwaita-dark"
               ];
             }
             {
@@ -318,13 +318,13 @@
             {
               _args = [
                 "XCURSOR_THEME"
-                "breeze_cursors"
+                "Adwaita"
               ];
             }
             {
               _args = [
                 "HYPRCURSOR_THEME"
-                "breeze_cursors"
+                "Adwaita"
               ];
             }
             {

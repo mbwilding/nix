@@ -30,7 +30,7 @@
           discord
           imhex
           imv
-          kdePackages.ark
+          file-roller
           keymapp
           nur.repos.souheab.claude-desktop
           pavucontrol
@@ -45,6 +45,7 @@
           qbittorrent
           spotify
           tigervnc
+          unrar
           wev
         ];
       };
