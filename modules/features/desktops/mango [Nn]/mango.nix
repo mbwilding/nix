@@ -69,6 +69,29 @@
         sleep 1
       '';
 
+      screenshot = pkgs.writeShellScript "screenshot" ''
+        # usage: screenshot <region|full> <copy|save>
+        mkdir -p ${screenshotDir}
+        args=()
+        [ "$1" = region ] && args=(-g "$(${pkgs.slurp}/bin/slurp)" ) && [ -z "''${args[1]}" ] && exit 0
+        m=$(mmsg get cursorpos | ${pkgs.jq}/bin/jq -r .monitor)
+        hdr=$(mmsg get monitor "$m" | ${pkgs.jq}/bin/jq -r .is_hdr)
+        convert() {
+          if [ "$hdr" = true ]; then
+            ${pkgs.ffmpeg-full}/bin/ffmpeg -loglevel error -f image2pipe -i - -vf \
+              "setparams=color_primaries=bt2020:color_trc=smpte2084:colorspace=gbr:range=pc,zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:r=pc,format=rgb24" \
+              -frames:v 1 -f image2pipe -c:v png -
+          else
+            cat
+          fi
+        }
+        if [ "$2" = copy ]; then
+          ${pkgs.grim}/bin/grim "''${args[@]}" - | convert | wl-copy
+        else
+          ${pkgs.grim}/bin/grim "''${args[@]}" - | convert > ${screenshotDir}/$(date +%Y-%m-%d_%H-%M-%S).png
+        fi
+      '';
+
       spawn = key: cmd: "${mod},${key},spawn,${cmd}";
       shell = key: cmd: "${mod},${key},spawn_shell,${cmd}";
 
@@ -232,9 +255,9 @@
             "${mod},q,killclient"
             "${mod},grave,quit"
 
-            (shell "semicolon" ''mkdir -p ${screenshotDir} && grim -g "$(slurp)" - | wl-copy'')
-            (shell "apostrophe" ''mkdir -p ${screenshotDir} && grim -g "$(slurp)" ${screenshotDir}/$(date +%Y-%m-%d_%H-%M-%S).png'')
-            "NONE,Print,spawn_shell,mkdir -p ${screenshotDir} && grim ${screenshotDir}/$(date +%Y-%m-%d_%H-%M-%S).png"
+            (spawn "semicolon" "${screenshot} region copy")
+            (spawn "apostrophe" "${screenshot} region save")
+            "NONE,Print,spawn,${screenshot} full save"
 
             # Focus
             "${mod},h,focusdir,left"
